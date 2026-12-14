@@ -1,4 +1,9 @@
-export const shopSeries = ["epl-2627", "ucl-2627", "nba-2627"] as const;
+export const shopSeries = [
+  "epl-2627",
+  "ucl-2627",
+  "nba-2627",
+  "laliga-2627",
+] as const;
 export const shopPrice = 1500;
 export const bidStep = 50;
 export const holdWindow = 3 * 60_000;
