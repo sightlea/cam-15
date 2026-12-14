@@ -1,0 +1,978 @@
+/* Full-length illustrations always sit above the nameplate. */
+.cardface.uclface {
+  container-type: inline-size;
+  aspect-ratio: 100/163;
+  background: linear-gradient(
+    136deg,
+    #e9feff 0%,
+    #6887d1 20%,
+    #f7ffff 40%,
+    #7497df 65%,
+    #d1b3fa 80%,
+    #6b91e1
+  );
+  border: 0;
+  box-shadow:
+    0 3px 9px #07123122,
+    inset 0 0 0 1px #141d585c;
+}
+.uclface:before {
+  display: none;
+}
+.uclface img.ucl-picture {
+  display: block;
+  position: absolute;
+  z-index: 0;
+  inset: 1.85% 3% auto;
+  width: 94%;
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  border-radius: 4cqi 4cqi 0 0;
+}
+.ucl-plate {
+  position: absolute;
+  inset: 78.5% 3% 1.8%;
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  padding: 0 4%;
+  border-radius: 0 0 4cqi 4cqi;
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 110% 105%, #5944c3, transparent 65%),
+    linear-gradient(110deg, #15286c 0%, #0c1644 88%);
+  border-top: 1.4cqi solid var(--tone);
+}
+.uclface .ucl-plate .clubbadge {
+  flex: none;
+  position: static;
+  z-index: auto;
+  width: 22cqi;
+  height: 22cqi;
+  background: #fff;
+  padding: 1.9cqi;
+  object-fit: contain;
+  border-radius: 50%;
+  clip-path: none;
+  color: var(--tone);
+}
+.ucl-plate > div {
+  min-width: 0;
+  flex: 1;
+}
+.ucl-plate strong,
+.ucl-plate span {
+  display: block;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+.ucl-plate strong {
+  font-family: Field, "Be Vietnam Pro", sans-serif;
+  color: white;
+  letter-spacing: -0.025em;
+}
+.ucl-plate span {
+  margin-top: 1.25cqi;
+  font-weight: 700;
+  font-size: 5.9cqi;
+  color: #ecf1ff;
+}
+.ucl-plate b {
+  color: #87f5ff;
+}
+.uclface .ownmark {
+  top: 4%;
+  right: 6%;
+  box-shadow: 0 2px 5px #16245830;
+  width: clamp(16px, 15cqi, 25px);
+  height: clamp(16px, 15cqi, 25px);
+}
+.vault-matches,
+.club-group .cardgrid {
+  align-items: start;
+}
+.card-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 6px 0 12px;
+  padding: 9px 0;
+  border-radius: 10px;
+  background: var(--soft);
+  text-align: center;
+}
+.card-stats dt {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.card-stats dd {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.stat-block > small {
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 10px 0 4px;
+}
+.source-links .textlink {
+  font-size: 0.8rem;
+}
+.carddetail > div {
+  min-width: 0;
+}
+.carddetail .note {
+  font-size: 0.78rem;
+}
+
+/* Season covers */
+.night-sky,
+.league-violet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  --sky: #2623aa;
+  --glow: #196cf0;
+  --edge: #080c3e;
+  --star: #a6faff;
+  background:
+    radial-gradient(ellipse at 74% 52%, var(--glow), transparent 49%),
+    linear-gradient(113deg, var(--edge) 4%, var(--sky) 75%, var(--edge));
+}
+.league-violet {
+  --sky: #631390;
+  --glow: #bb3992;
+  --edge: #260a42;
+  --star: #90ffbb;
+}
+.night-sky:before,
+.league-violet:before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 47% 106% at 86% 110%,
+      transparent 99.4%,
+      #acffff60 99.8%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 58% 146% at 89% 122%,
+      transparent 99.5%,
+      #acffff59 99.8%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 55% 154% at 92% -58%,
+      transparent 99.6%,
+      #acffff50 99.8%,
+      transparent 100%
+    ),
+    radial-gradient(circle at 92% 16%, #cdfffe 0 1px, transparent 2px),
+    radial-gradient(circle at 55% 79%, #cdfffe 0 2px, transparent 3px),
+    radial-gradient(circle at 67% 12%, #cdfffe 0 1px, transparent 2px);
+}
+.night-sky:after,
+.league-violet:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -37%;
+  right: -7%;
+  width: 61%;
+  aspect-ratio: 1;
+  transform: rotate(13deg);
+  clip-path: polygon(
+    50% 0%,
+    61% 36%,
+    98% 32%,
+    68% 56%,
+    82% 95%,
+    50% 70%,
+    18% 95%,
+    32% 56%,
+    2% 32%,
+    39% 36%
+  );
+  background: linear-gradient(217deg, #efffff80, #83dafb1a 46%, #b8feff4f);
+}
+.season-hero {
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 330px;
+  padding: 38px 4.6%;
+}
+.season-fan {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.59;
+  max-width: 535px;
+  justify-self: center;
+  pointer-events: none;
+}
+.season-fan .cardface {
+  position: absolute;
+  width: 33%;
+  top: 7%;
+  left: 34%;
+  transform: rotate(2deg);
+  z-index: 2;
+  box-shadow: 0 10px 28px #060f4770;
+  border-radius: 5%/3.1%;
+}
+.season-fan .cardface:first-child {
+  left: 6.8%;
+  top: 12%;
+  transform: rotate(-12deg);
+  z-index: 1;
+}
+.season-fan .cardface:last-child {
+  left: auto;
+  right: 6.6%;
+  top: 12%;
+  transform: rotate(13deg);
+  z-index: 1;
+}
+.season-hero .season-fan .cardface:nth-child(2) {
+  top: 1%;
+  width: 35%;
+  left: 32.5%;
+  transform: rotate(-1.5deg);
+}
+.season-kicker {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--star);
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+.season-copy h1 {
+  font-family: Field, "Be Vietnam Pro", sans-serif;
+  font-size: clamp(2.25rem, 4.95vw, 4.3rem);
+  line-height: 0.97;
+  letter-spacing: -0.04em;
+  margin: 14px 0 17px;
+}
+.season-copy h1 span {
+  color: var(--coral);
+}
+.season-copy p {
+  color: #edf3ff;
+  max-width: 365px;
+  line-height: 1.55;
+}
+.season-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 23px;
+  flex-wrap: wrap;
+}
+.season-link {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.season-actions a:hover,
+.book-cover:hover {
+  color: white;
+}
+.directory-title,
+.vault-header,
+.book-label,
+.team-title,
+.team-title a,
+.directory-title .textlink,
+.cover-copy strong,
+.book-label a,
+.filtered-total {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.directory-title,
+.vault-header,
+.book-label,
+.team-title,
+.cover-copy strong,
+.filtered-total {
+  justify-content: space-between;
+}
+.directory-title .pagetitle {
+  margin: 4px 0 16px;
+}
+.directory-title .textlink {
+  white-space: nowrap;
+}
+.season-covers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.book-cover {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  padding: 24px 6%;
+  align-items: center;
+  border-radius: 16px;
+  container-type: inline-size;
+}
+.book-cover:hover,
+.vault-club:hover {
+  text-decoration: none;
+  box-shadow: 0 5px 18px #10183d22;
+}
+.book-cover .season-kicker {
+  font-size: clamp(0.65rem, 2.6cqi, 0.85rem);
+  gap: 6px;
+}
+.cover-copy h2 {
+  font-family: Field, sans-serif;
+  font-size: 7.4cqi;
+  line-height: 1.01;
+  margin: 13px 0;
+}
+.cover-copy > span:not(.season-kicker) {
+  color: #fff;
+  font-size: clamp(0.72rem, 2.85cqi, 0.94rem);
+}
+.cover-copy progress {
+  display: block;
+  margin: 15px 0 10px;
+  width: 85%;
+  height: 5px;
+  --soft: #ffffff40;
+  --coral: var(--star);
+}
+.cover-copy strong {
+  color: var(--star);
+  width: 85%;
+  font-size: clamp(0.7rem, 3cqi, 0.9rem);
+}
+.book-cover .season-fan {
+  width: 109%;
+  margin-left: 5%;
+}
+.league-violet .season-fan .cardface {
+  width: 37%;
+  top: 10%;
+  left: 31.5%;
+  border-width: 2px;
+}
+.league-violet .season-fan .cardface:first-child {
+  left: 5%;
+  top: 13%;
+}
+.league-violet .season-fan .cardface:last-child {
+  left: auto;
+  right: 5%;
+  top: 13%;
+}
+.league-violet .cardtop,
+.league-violet .cardnum,
+.league-violet .cardframe,
+.league-violet .cardbottom span {
+  display: none;
+}
+.league-violet .cardbottom {
+  inset: auto 5% 6%;
+  text-align: center;
+}
+.league-violet .cardbottom strong {
+  font-family: Field, sans-serif;
+  font-size: 3.35cqi;
+}
+.vault-header {
+  margin: 32px 0 16px;
+}
+.vault-header h2 small {
+  margin-left: 5px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.vault-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.vault-club {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vault-club .clubbadge {
+  width: 43px;
+  height: 43px;
+}
+.vault-club strong,
+.vault-club small {
+  display: block;
+}
+.vault-club strong {
+  line-height: 1.3;
+}
+.vault-club small {
+  font-size: 0.77rem;
+  margin-top: 2px;
+}
+.vault-total {
+  font-weight: 700;
+  margin-left: auto;
+  text-align: center;
+  line-height: 1.15;
+}
+.vault-total small {
+  font-weight: 400;
+}
+.vault-club svg {
+  color: var(--muted);
+}
+.book-tabs {
+  margin-top: 0;
+}
+.shelf-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 14px 0 10px;
+}
+.shelf-head .clubbadge {
+  width: 72px;
+  height: 72px;
+}
+.shelf-head h1 {
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  margin: 5px 0 9px;
+  letter-spacing: -0.045em;
+}
+.shelf-owned {
+  display: grid;
+  gap: 7px;
+  margin-left: auto;
+  min-width: 145px;
+  text-align: right;
+}
+.shelf-source {
+  font-size: 0.82rem;
+}
+.shelf-source .textlink {
+  font-size: inherit;
+}
+.day-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--soft);
+  padding: 12px 15px;
+  margin: 17px 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  border-radius: 10px;
+}
+.day-tip b {
+  color: var(--ink);
+}
+.day-tip a {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.shelf-filters .search {
+  max-width: 100%;
+  min-width: 244px;
+}
+.shelf-filters select {
+  max-width: 215px;
+}
+.filtered-total {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.book-part {
+  margin: 22px 0 38px;
+}
+.book-label {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin: 21px 0 15px;
+}
+.book-label a {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+}
+.book-label small,
+.team-title small {
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+.ucl-groups,
+.epl-groups {
+  display: grid;
+  gap: 22px;
+}
+.ucl-groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.epl-groups {
+  grid-template-columns: minmax(0, 1fr);
+}
+.club-group {
+  min-width: 0;
+}
+.club-group:has(.team-title) {
+  padding: 16px 16px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.ucl-groups .cardgrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.team-title {
+  margin-bottom: 15px;
+}
+.team-title strong {
+  font-size: 1.17rem;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.team-title a {
+  min-width: 0;
+  gap: 8px;
+}
+.team-title a svg {
+  color: var(--muted);
+}
+.team-title .clubbadge {
+  width: 34px;
+  height: 34px;
+}
+.club-group .cardname {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.club-group .cardbutton > small {
+  font-size: 0.76rem;
+  margin-top: 3px;
+}
+.ucl-groups .cardbutton > small {
+  display: none;
+}
+@media (max-width: 1040px) {
+  .season-hero {
+    padding: 30px 4%;
+    min-height: 300px;
+  }
+  .season-copy h1 {
+    font-size: 4.9vw;
+  }
+  .vault-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .season-actions {
+    gap: 13px;
+  }
+  .team-title strong {
+    font-size: 1.02rem;
+  }
+  .team-title small {
+    font-size: 0.73rem;
+  }
+  .ucl-groups {
+    gap: 14px;
+  }
+  .club-group:has(.team-title) {
+    padding: 13px;
+  }
+  .ucl-groups .cardgrid {
+    gap: 9px;
+  }
+  .shelf-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .shelf-filters select {
+    width: 100%;
+  }
+  .shelf-filters .search {
+    grid-column: 1/-1;
+  }
+  .shelf-filters:not(:has([aria-label="Độ hiếm"])) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .season-hero {
+    min-height: 260px;
+    padding: 25px 3.5%;
+  }
+  .season-copy p {
+    font-size: 0.88rem;
+  }
+  .season-actions .btn {
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+  .season-actions {
+    margin-top: 16px;
+  }
+  .season-link {
+    font-size: 0.82rem;
+  }
+  .season-covers {
+    gap: 12px;
+  }
+  .book-cover {
+    padding: 18px 5%;
+  }
+  .ucl-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ucl-groups .cardgrid {
+    gap: 13px;
+  }
+  .team-title strong {
+    font-size: 1.12rem;
+  }
+  .team-title small {
+    font-size: 0.81rem;
+  }
+  .shelf-head {
+    gap: 12px;
+  }
+  .shelf-owned {
+    min-width: 100px;
+    font-size: 0.9rem;
+  }
+  .shelf-head .clubbadge {
+    width: 56px;
+    height: 56px;
+  }
+  .directory-title .textlink {
+    font-size: 0.84rem;
+  }
+  .day-tip {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 670px) {
+  .season-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 24px 6% 22px;
+    border-radius: 16px;
+  }
+  .season-kicker {
+    font-size: 0.7rem;
+  }
+  .season-copy h1 {
+    font-size: clamp(1.95rem, 9vw, 3.8rem);
+    line-height: 1;
+    margin: 10px 0 12px;
+  }
+  .season-copy p {
+    font-size: 0.85rem;
+    max-width: 340px;
+  }
+  .season-actions {
+    margin: 14px 0 0;
+    gap: 18px;
+  }
+  .season-actions .btn {
+    padding: 10px 13px;
+  }
+  .season-hero .season-fan {
+    margin: 20px auto 0;
+    max-width: 390px;
+  }
+  .season-hero.night-sky:after {
+    width: 135%;
+    top: 35%;
+    right: -18%;
+  }
+  .season-hero.night-sky {
+    background:
+      radial-gradient(ellipse at 64% 74%, #2658ff, transparent 58%),
+      linear-gradient(136deg, #080c3e, #20168b);
+  }
+  .directory-title {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 15px;
+  }
+  .directory-title .pagetitle,
+  .directory-title h1 {
+    margin-bottom: 0;
+  }
+  .directory-title .textlink {
+    gap: 4px;
+  }
+  .season-covers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .book-cover {
+    padding: 17px 5%;
+    grid-template-columns: 48% 52%;
+  }
+  .cover-copy h2 {
+    font-size: clamp(1.25rem, 7.7cqi, 2rem);
+    margin: 8px 0;
+  }
+  .cover-copy progress {
+    margin: 10px 0 7px;
+  }
+  .vault-header {
+    margin: 24px 0 13px;
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .vault-header .search {
+    flex: auto;
+  }
+  .vault-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .vault-club {
+    padding: 12px 14px;
+  }
+  .vault-club strong {
+    font-size: 0.95rem;
+  }
+  .vault-club .clubbadge {
+    width: 37px;
+    height: 37px;
+  }
+  .book-tabs {
+    margin: 0 0 11px;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .book-tabs a {
+    font-size: 0.73rem;
+    padding: 6px 10px;
+  }
+  .shelf-head {
+    flex-wrap: wrap;
+    gap: 9px 12px;
+  }
+  .shelf-head .eyebrow {
+    font-size: 0.68rem;
+  }
+  .shelf-head p,
+  .shelf-source {
+    font-size: 0.8rem;
+  }
+  .shelf-head h1 {
+    margin: 4px 0 6px;
+    line-height: 1.08;
+    font-size: 1.73rem;
+  }
+  .shelf-owned {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: 12px;
+    white-space: nowrap;
+    width: 100%;
+    font-size: 0.75rem;
+  }
+  .shelf-owned progress {
+    height: 6px;
+  }
+  .shelf-source {
+    line-height: 1.7;
+  }
+  .day-tip {
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 0.74rem;
+  }
+  .day-tip svg {
+    display: none;
+  }
+  .day-tip a {
+    font-size: 0.75rem;
+  }
+  .shelf-filters,
+  .shelf-filters:not(:has([aria-label="Độ hiếm"])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .shelf-filters:not(:has([aria-label="Độ hiếm"])) .search {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .shelf-filters .search {
+    min-width: 0;
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .shelf-filters select,
+  .shelf-filters .search input {
+    font-size: 0.78rem;
+    min-width: 0;
+    min-height: 39px;
+    padding: 8px;
+  }
+  .shelf-filters .search input {
+    padding: 0;
+  }
+  .shelf-filters .search {
+    min-height: 39px;
+  }
+  .shelf-filters select {
+    max-width: none;
+  }
+  .book-part {
+    margin: 15px 0 26px;
+  }
+  .book-label {
+    margin: 15px 0 10px;
+    gap: 6px;
+  }
+  .book-label a {
+    font-size: 0.94rem;
+    gap: 4px;
+  }
+  .book-label small {
+    font-size: 0.73rem;
+  }
+  .team-title {
+    margin-bottom: 11px;
+    gap: 4px;
+  }
+  .team-title a {
+    gap: 6px;
+  }
+  .team-title .clubbadge {
+    width: 28px;
+    height: 28px;
+  }
+  .team-title strong {
+    font-size: 0.99rem;
+  }
+  .team-title small {
+    font-size: 0.7rem;
+  }
+  .ucl-groups .cardgrid {
+    gap: 8px;
+  }
+  .ucl-groups .cardname {
+    font-size: 0.75rem;
+    margin-top: 7px;
+  }
+  .club-group:has(.team-title) {
+    padding: 12px 10px 14px;
+    border-radius: 13px;
+  }
+  .uclface {
+    border-radius: 6px;
+  }
+  .stat-block > small {
+    font-size: 0.72rem;
+  }
+  .card-stats dt {
+    font-size: 0.64rem;
+  }
+  .card-stats dd {
+    font-size: 1rem;
+  }
+  .carddetail:has(.uclface) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .carddetail:has(.uclface) .flipbutton {
+    width: min(182px, 65%);
+    margin: auto;
+  }
+}
+@media (max-width: 365px) {
+  .team-title small span {
+    display: none;
+  }
+  .team-title strong {
+    font-size: 0.92rem;
+  }
+  .season-actions {
+    gap: 10px;
+  }
+  .season-actions .btn,
+  .season-link {
+    font-size: 0.75rem;
+  }
+  .season-copy h1 {
+    font-size: 8.9vw;
+  }
+  .ucl-groups .cardname {
+    font-size: 0.7rem;
+  }
+}
+.variant-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.variant-links button {
+  font-size: 0.8rem;
+  border-radius: 18px;
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 7px 10px;
+}
+.variant-links button:hover {
+  color: var(--link);
+  background: var(--accent);
+}
+.carddetail h3 .textlink {
+  font-size: 0.76rem;
+  margin-left: 6px;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 670px) {
+  .shelf-source > span {
+    display: block;
+  }
+  .shelf-filters:not(:has([aria-label="Độ hiếm"])) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .shelf-filters .search input {
+    font-size: 0.75rem;
+  }
+  .variant-links strong {
+    width: 100%;
+  }
+}

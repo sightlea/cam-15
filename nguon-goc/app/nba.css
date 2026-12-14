@@ -1,0 +1,467 @@
+/* A shared copper foil and ice-blue finish for the 2026/27 basketball print. */
+.nba-2627 {
+  --pack-base: #101f3a;
+  --pack-aura: #bf4c15;
+  --pack-bright: #ffbb65;
+}
+.cardface.nba-face,
+.pitch-card .cardface.nba-face,
+.squad-pick-art .cardface.nba-face {
+  border: none;
+  aspect-ratio: 3/4;
+  border-radius: 3.7%/2.9%;
+  background: transparent;
+}
+.nba-face img {
+  inset: 0;
+  display: block;
+  object-fit: contain;
+}
+.nba-face:before {
+  display: none;
+}
+.nba-face .ownmark {
+  top: auto;
+  bottom: 4%;
+  right: 4%;
+}
+.fan-portrait.nba-rim {
+  --trim: conic-gradient(
+    from 65deg,
+    #dd6213,
+    #ffd397 12%,
+    #fff 13%,
+    #e07312 21%,
+    #0b264c 22%,
+    #58c2ff 41%,
+    white 49%,
+    #e55b0a 50%,
+    #ffbb55 62%,
+    #fff 65%,
+    #244268 68%,
+    #138ddb 85%,
+    #fbfdff 94%,
+    #dd6213
+  );
+  --plate: #0f203c;
+  --spark: #ffb54c;
+}
+.nba-rim .frame-jewel {
+  font-size: calc(0.125 * var(--d));
+}
+.nba-stat .card-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.season-billboard {
+  position: relative;
+}
+.nba-poster {
+  --mint: #ff9a44;
+  background: #061126;
+}
+.nba-poster .poster-art:after {
+  background: linear-gradient(90deg, #030917bc, #030b1a68 26%, transparent 42%);
+}
+.nba-poster .poster-copy {
+  width: 35%;
+  padding: 2cqi 0;
+  margin-left: 4.6%;
+}
+.nba-poster .poster-title {
+  font-size: 10cqi;
+  line-height: 0.91;
+  letter-spacing: -0.035em;
+  font-style: italic;
+  transform: skew(-5deg);
+  margin-top: 1cqi;
+}
+.nba-poster .poster-title span {
+  font-size: 0.72em;
+  transform: none;
+}
+.nba-poster .poster-imprint {
+  letter-spacing: 0.115em;
+}
+.nba-poster .poster-copy .season-actions .btn {
+  color: #07132b;
+}
+.nba-poster .poster-copy .season-actions {
+  gap: 1.4cqi;
+}
+.nba-poster .poster-copy p {
+  margin-top: 1.6cqi;
+}
+.nba-poster .poster-portraits {
+  inset: 0 4% 0 36%;
+}
+.nba-poster .poster-portraits button span {
+  bottom: 14%;
+  background: #071122eb;
+}
+.nba-poster.premier-release .poster-title {
+  font-size: 13cqi;
+  margin-top: 1.8cqi;
+}
+.nba-poster.premier-release .poster-imprint {
+  letter-spacing: 0.035em;
+  font-size: clamp(0.7rem, 2.3cqi, 1rem);
+}
+.season-switch {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  background: #051224dd;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ffffff52;
+  border-radius: 50px;
+  box-shadow: 0 3px 12px #03102d29;
+}
+.season-switch button {
+  border-radius: 50px;
+  padding: 7px 13px;
+  color: #fff;
+  font-size: 0.77rem;
+  line-height: 1;
+  background: none;
+  font-weight: 700;
+}
+.season-switch .selected {
+  background: white;
+  color: #0b1429;
+}
+.night-sky.nba-book {
+  --edge: #080f21;
+  --glow: #c84606;
+  --sky: #133e69;
+  --star: #ffb064;
+  background:
+    radial-gradient(ellipse at 73% 48%, #fb7030, #ae4612 25%, transparent 50%),
+    linear-gradient(127deg, #070d1b 28%, #12325b 70%, #0e182c);
+}
+.nba-book:after {
+  background: repeating-linear-gradient(
+    -31deg,
+    transparent 0 35px,
+    #ffb96b52 35px 37px,
+    transparent 37px 39px,
+    #ffb96b36 39px 40px
+  );
+  opacity: 0.6;
+  clip-path: polygon(0 95%, 100% 8%, 100% 100%, 0 100%);
+}
+.nba-book .season-fan .cardface {
+  width: 38%;
+  top: 8%;
+  left: 31%;
+  box-shadow: 0 6px 15px #03132b99;
+}
+.nba-book .season-fan .cardface:first-child {
+  left: 0;
+  top: 11%;
+}
+.nba-book .season-fan .cardface:last-child {
+  right: 0;
+  left: auto;
+  top: 11%;
+}
+.sport-filter,
+.conference-row,
+.nba-book-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.sport-filter {
+  margin: 4px 0 18px;
+}
+.sport-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 15px;
+  background: var(--paper);
+  font-size: 0.89rem;
+  font-weight: 700;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.sport-filter button[aria-pressed="true"] {
+  color: white;
+  background: #15233a;
+  border-color: #15233a;
+}
+.sport-filter button[aria-pressed="true"] svg {
+  color: #ff9c42;
+}
+:root[data-theme="dark"] .sport-filter button[aria-pressed="true"] {
+  background: #ffac5e;
+  color: #0b1328;
+  border-color: #ffac5e;
+}
+:root[data-theme="dark"] .sport-filter button[aria-pressed="true"] svg {
+  color: inherit;
+}
+.conference-row {
+  justify-content: space-between;
+  margin: 14px 0;
+}
+.conference-row .sport-filter {
+  margin: 0;
+}
+.conference-row select {
+  width: auto;
+  min-width: 205px;
+  max-width: 100%;
+}
+.nba-book-links {
+  gap: 7px 21px;
+  font-size: 0.86rem;
+  margin: 12px 0 16px;
+  color: var(--muted);
+}
+.nba-book-links .textlink {
+  font-size: inherit;
+}
+.spread.nba-2627 {
+  background: linear-gradient(110deg, #102546, #071326 40%, #be500f 92%);
+  border-color: #212d44;
+}
+.nba-2627 .leaf-head {
+  border-bottom-color: #e77a3e;
+}
+.nba-2627 .leaf-have {
+  background: #192942;
+  color: #ffbb78;
+}
+@media (min-width: 671px) {
+  .season-covers.scope-all .book-cover.premier-sky {
+    grid-column: auto;
+    padding: 24px 6%;
+  }
+  .season-covers.scope-all .book-cover.premier-sky .cover-copy h2 {
+    font-size: clamp(1.65rem, 5.8cqi, 2.65rem);
+  }
+  .season-covers.scope-nba .nba-book {
+    grid-column: 1/-1;
+    padding: 20px 6%;
+  }
+  .season-covers.scope-nba .season-fan {
+    max-width: 370px;
+  }
+  .season-covers .nba-book .cover-copy h2 {
+    font-size: clamp(2.5rem, 10cqi, 4.4rem);
+    line-height: 1;
+  }
+}
+@media (min-width: 861px) {
+  .season-packs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pack-entry {
+    padding: 24px 6%;
+  }
+  .pack-entry > .foil {
+    width: 32%;
+    max-width: 155px;
+  }
+}
+@container (min-width:636px) and (max-width:915px) {
+  .nba-poster.premier-hero .poster-copy {
+    width: 38%;
+    padding: 1.65cqi 0;
+  }
+  .nba-poster.premier-hero .season-actions .btn {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    min-height: 35px;
+  }
+  .nba-poster.premier-hero .season-link {
+    font-size: 0.8rem;
+  }
+}
+@container (max-width:635px) {
+  .nba-poster.premier-hero .poster-art {
+    width: 147%;
+  }
+  .nba-poster.premier-hero .poster-art:after {
+    background: linear-gradient(transparent 60%, #0611264a 76%, #061126 100%);
+  }
+  .nba-poster.premier-hero .poster-portraits {
+    inset: 0 4% 25% 32%;
+  }
+  .nba-poster.premier-hero .poster-portraits button span {
+    font-size: 0.71rem;
+    bottom: 0;
+  }
+  .nba-poster.premier-hero .poster-copy {
+    padding: 47cqi 3cqi 6cqi;
+    margin: 0;
+    width: 100%;
+  }
+  .nba-poster.premier-hero .poster-title {
+    font-size: 14cqi;
+    line-height: 1.05;
+    margin-top: 1.3cqi;
+  }
+  .nba-poster.premier-hero .poster-title span {
+    display: inline;
+    font-size: 0.89em;
+  }
+  .nba-poster.premier-hero .poster-copy p {
+    margin-top: 1.6cqi;
+  }
+  .nba-poster.premier-hero .poster-copy .season-actions {
+    gap: 4cqi;
+  }
+  .nba-poster.premier-hero .poster-imprint {
+    letter-spacing: 0.09em;
+  }
+}
+@media (max-width: 690px) {
+  .season-switch {
+    top: 9px;
+    right: 8px;
+    bottom: auto;
+    background: #061326ed;
+    padding: 2px;
+  }
+  .season-switch button {
+    font-size: 0.72rem;
+    padding: 7px 9px;
+  }
+  .carddetail:has(.nba-face) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .carddetail:has(.nba-face) .flipbutton {
+    width: min(218px, 70%);
+    margin: auto;
+  }
+  .conference-row select {
+    width: 100%;
+  }
+  .sport-filter {
+    gap: 6px;
+  }
+  .sport-filter button {
+    font-size: 0.81rem;
+    padding: 8px 11px;
+  }
+  .nba-book .cover-copy h2 {
+    font-size: 2.3rem;
+  }
+  .nba-book .season-fan {
+    width: 95%;
+  }
+  .nba-stat .card-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.hoops-board {
+  border-color: #10203a;
+  background: #10203a;
+}
+.hoops-board .field-bar b {
+  background: #ffab62;
+  color: #101e34;
+}
+.hoops-board .field-bar svg,
+.hoops-board .field-bar span {
+  color: #ffb068;
+}
+.nba-court {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  background: #dda252 url(/art/nba-court.svg) center/100% 100%;
+  border-radius: 6px 6px 12px 12px;
+  overflow: hidden;
+}
+.nba-court .nba-spot {
+  position: absolute;
+  width: 34%;
+  transform: translate(-50%, -50%);
+  container-type: normal;
+  gap: 0;
+}
+.nba-court .pitch-card,
+.nba-court .pitch-null {
+  width: 18cqi;
+  height: auto;
+  aspect-ratio: 3/4;
+  box-shadow: 0 0.7cqi 1.2cqi #16234469;
+  border-radius: 1.1cqi;
+}
+.nba-court .pitch-null {
+  display: grid;
+  place-items: center;
+  border: 2px dashed #fff8e2;
+  background: #0b182dac;
+}
+.nba-court .pitch-null svg {
+  background: #ff9742;
+  color: #101e34;
+  width: clamp(24px, 5cqi, 38px);
+  height: auto;
+}
+.nba-court .nba-spot .pitch-name {
+  position: absolute;
+  top: calc(100% + 0.6cqi);
+  font-size: clamp(0.69rem, 2cqi, 1.02rem);
+  background: #101e34;
+  color: white;
+  padding: 0.75cqi 1.25cqi;
+  line-height: 1.16;
+  white-space: nowrap;
+  border-radius: 1cqi;
+  max-width: 100%;
+}
+.nba-court .nba-spot .pitch-name span {
+  display: inline-block;
+}
+.nba-role {
+  position: absolute;
+  bottom: 1.1cqi;
+  left: 5cqi;
+  font-size: clamp(0.7rem, 2.3cqi, 1.1rem);
+  padding: 0.45cqi 0.97cqi;
+  border-radius: 0.85cqi;
+  background: #ffac5b;
+  color: #0a1425;
+  font-weight: 800;
+  box-shadow: 0 2px 5px #03112756;
+}
+.nba-spot .captain-mark {
+  left: auto;
+  right: -1.6cqi;
+  top: -1.6cqi;
+}
+.nba-squad .squadside .btn + .btn {
+  margin-top: 9px;
+}
+.nba-squad .squadside .sport-guide {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+.sport-guide span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.sport-guide b {
+  display: inline-block;
+  background: #15233b;
+  color: #ffaf5e;
+  border-radius: 6px;
+  width: 36px;
+  text-align: center;
+  padding: 5px;
+}

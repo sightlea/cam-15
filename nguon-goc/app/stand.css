@@ -1,0 +1,1158 @@
+/* Khán đài */
+.stand-fab,
+.stand-mark,
+.stand-head,
+.stand-peek-intro,
+.stand-sample,
+.stand-profile,
+.stand-prize,
+.stand-who,
+.stand-meta,
+.stand-actions button,
+.stand-pin,
+.stand-refs > div,
+.stand-composer form,
+.stand-login,
+.stand-hint,
+.stand-emojis,
+.stand-team-select button,
+.stand-mentions button {
+  display: flex;
+  align-items: center;
+}
+.stand-fab {
+  position: fixed;
+  bottom: 22px;
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 19;
+  gap: 9px;
+  border: 1px solid #ffffff48;
+  background: #101c30;
+  color: white;
+  box-shadow:
+    0 6px 24px #07152e32,
+    0 1px 5px #07152e15;
+  border-radius: 28px;
+  min-height: 49px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+}
+.stand-tool {
+  position: relative;
+}
+.stand-tool svg,
+.stand-fab svg {
+  color: #ff8869;
+}
+.stand-fab:hover {
+  background: #223858;
+}
+.stand-tool > span,
+.stand-fab > span {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  min-width: 23px;
+  line-height: 20px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: #cc233e;
+  font-weight: 700;
+  border: 2px solid var(--paper);
+  font-size: 0.8rem;
+}
+.stand-tool > span {
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  padding: 0 3px;
+  font-size: 0.7rem;
+  line-height: 16px;
+  border-color: #101827;
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .topinner:has(.stand-tool) .headeruser > span:last-child {
+    display: none;
+  }
+  .topinner:has(.stand-tool) {
+    gap: 12px;
+  }
+  .toptools:has(.stand-tool) {
+    gap: 4px;
+  }
+}
+@media (min-width: 761px) and (max-width: 854px) {
+  .topinner:has(.stand-tool) .desktopnav {
+    gap: 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .topinner:has(.stand-tool) .brand {
+    font-size: 2.35rem;
+  }
+  .toptools:has(.stand-tool) .signin {
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 359px) {
+  .toptools:has(.stand-tool) .signin {
+    padding: 7px 5px;
+  }
+}
+.stand-mark {
+  width: 45px;
+  height: 45px;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: var(--accent);
+  color: var(--link);
+}
+.stand-peek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 20px 0;
+  padding: 20px 23px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.stand-peek-intro {
+  gap: 13px;
+  flex-shrink: 0;
+}
+.stand-peek h2,
+.stand-head h2 {
+  font-size: 1.38rem;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.stand-peek p,
+.stand-intro-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 3px 0 0;
+}
+.stand-peek > .btn {
+  flex-shrink: 0;
+}
+.stand-preview-list {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 5px;
+}
+.stand-preview-item {
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  padding: 6px 9px;
+  text-align: left;
+}
+.stand-preview-item:hover {
+  background: var(--soft);
+}
+.stand-preview-item > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.stand-preview-item > span:nth-child(2) > span:first-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+.stand-preview-item > span:nth-child(2) > span:last-child,
+.stand-pin span,
+.stand-refs > div > span,
+.stand-parent span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.stand-drawer {
+  position: fixed;
+  top: calc(var(--stand-y, 0px) + 14px);
+  left: auto;
+  bottom: auto;
+  right: 14px;
+  width: min(458px, calc(100vw - 28px));
+  height: calc(var(--stand-h, 100dvh) - 28px);
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 21px;
+  box-shadow: 0 15px 68px #07142840;
+  color: var(--ink);
+  background: var(--paper);
+}
+.stand-drawer::backdrop {
+  background: #07162c55;
+}
+.stand-room {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.stand-room > *,
+.stand-head > * {
+  flex-shrink: 0;
+}
+.stand-room :where(button:not(.btn, .textlink, .iconbtn, .modal *)) {
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+.stand-head {
+  position: relative;
+  gap: 10px;
+  padding: 17px 14px 17px 18px;
+  background:
+    radial-gradient(ellipse at 75% -80%, #314f76 0, transparent 70%), #101b30;
+  color: white;
+  isolation: isolate;
+  overflow: hidden;
+}
+.stand-head:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -120px -60px auto auto;
+  transform: rotate(40deg);
+  border: 1px solid #a4b5cc2b;
+  border-radius: 50%;
+  width: 72%;
+  height: 240%;
+  box-shadow:
+    0 0 0 16px #fff1,
+    0 0 0 36px #fff1;
+  pointer-events: none;
+}
+.stand-head > div {
+  margin-right: auto;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.stand-head small {
+  display: block;
+  color: #ced8e8;
+  font-size: 0.84rem;
+  margin-top: 2px;
+}
+.stand-head .stand-mark {
+  background: var(--coral);
+  color: #171d29;
+  border-radius: 14px;
+}
+.stand-head button,
+.stand-prize button,
+.stand-meta button,
+.stand-refs button,
+.stand-composer form > button,
+.stand-pin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  min-height: 34px;
+  min-width: 34px;
+}
+.stand-head button {
+  width: 36px;
+  height: 36px;
+}
+.stand-head button svg {
+  height: 21px;
+  width: 21px;
+}
+.stand-head button:hover {
+  background: #ffffff20;
+}
+.stand-stream {
+  flex: 1 1 auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 5px 16px 15px;
+  overflow-anchor: none;
+}
+.stand-stream .stand-more,
+.stand-room .stand-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 9px auto 4px;
+  padding: 7px 16px;
+  background: var(--soft);
+  font-size: 0.87rem;
+  font-weight: 700;
+  border-radius: 24px;
+}
+.stand-room .stand-bottom {
+  background: var(--ink);
+  color: var(--bg);
+  margin: 4px auto;
+}
+.stand-date {
+  text-align: center;
+  margin: 12px auto 2px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.stand-date:before,
+.stand-date:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.stand-message {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 13px;
+  align-items: start;
+  padding: 14px 0 12px;
+}
+.stand-avatar {
+  margin-top: 5px;
+  border-radius: 50%;
+}
+.stand-avatar .fan-portrait.mini {
+  --d: 54px;
+}
+.stand-main {
+  border-radius: 4px 16px 16px 16px;
+  background: var(--bg);
+  padding: 7px 12px 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stand-message.mine .stand-main {
+  background: color-mix(in srgb, var(--accent) 76%, var(--paper));
+}
+.stand-message.mentioned .stand-main {
+  box-shadow: inset 3px 0 var(--coral);
+}
+.stand-main mark {
+  background: #ffdb90;
+  color: #492402;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+.stand-prize {
+  gap: 5px;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+.stand-prize > svg {
+  color: var(--link);
+}
+.stand-prize time,
+.stand-preview-item time {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.stand-prize button {
+  color: var(--muted);
+  margin: -2px -5px -2px 0;
+  min-height: 30px;
+  min-width: 29px;
+}
+.stand-badge {
+  display: inline-flex;
+  gap: 5px;
+  max-width: 100%;
+  align-items: center;
+  line-height: 1.3;
+  font-size: 0.82rem;
+  padding: 3px 8px;
+  font-weight: 700;
+  border-radius: 7px;
+  background: #e2e8ee;
+  color: #344055;
+  vertical-align: middle;
+}
+.stand-badge > span {
+  line-height: 1.15;
+}
+.badge-collector {
+  background: #cef3db;
+  color: #126043;
+}
+.badge-elite {
+  background: #d7eaff;
+  color: #174596;
+}
+.badge-king {
+  background: #ffe9a3;
+  color: #684207;
+}
+.badge-basketball {
+  background: #ffe1c6;
+  color: #88350e;
+}
+.badge-champions {
+  background: #efddff;
+  color: #602baa;
+}
+.badge-loyal {
+  background: #ffdadd;
+  color: #971d37;
+}
+.badge-founder {
+  background: linear-gradient(110deg, #ffe293, #fff4c9 47%, #ffc951);
+  color: #523203;
+  box-shadow: inset 0 0 0 1px #c9933159;
+}
+.stand-who {
+  margin: 4px 0;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.stand-who button {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.stand-who button:hover {
+  text-decoration: underline;
+}
+.stand-who > span {
+  color: var(--muted);
+  font-size: 0.81rem;
+  white-space: nowrap;
+}
+.stand-text {
+  font-size: 1rem;
+  line-height: 1.53;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 3px 0;
+}
+.stand-meta {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 4px 0 -3px -5px;
+}
+.stand-meta:empty {
+  display: none;
+}
+.stand-meta button {
+  font-size: 0.82rem;
+  gap: 4px;
+  font-weight: 700;
+  min-height: 30px;
+  min-width: 28px;
+  color: var(--muted);
+  padding: 3px 6px;
+  opacity: 1;
+}
+.stand-meta .stand-reaction {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 16px;
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+.stand-reaction[aria-pressed="true"] {
+  border-color: var(--coral);
+  color: var(--link);
+}
+.stand-meta button:hover,
+.stand-prize button:hover,
+.stand-emojis button:hover {
+  color: var(--link);
+  background: var(--paper);
+}
+.stand-emojis {
+  gap: 1px;
+  justify-content: space-between;
+  margin-top: 5px;
+  background: var(--paper);
+  padding: 4px;
+  border-radius: 11px;
+}
+.stand-emojis button {
+  font-size: 1.28rem;
+  padding: 4px;
+  flex: 1;
+  text-align: center;
+}
+.stand-pin {
+  padding: 6px 13px;
+  background: var(--accent);
+  color: var(--link);
+  gap: 8px;
+}
+.stand-pin button:first-child {
+  flex: 1;
+  justify-content: start;
+  font-size: 0.88rem;
+  gap: 7px;
+  min-width: 0;
+}
+.stand-pin button:first-child svg {
+  flex-shrink: 0;
+}
+.stand-pin strong {
+  max-width: 45%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.stand-pin span {
+  color: var(--ink);
+}
+.stand-main .stand-parent {
+  border-left: 3px solid var(--coral);
+  padding: 6px 9px;
+  max-width: 100%;
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  font-size: 0.84rem;
+  margin: 9px 0 4px;
+  border-radius: 3px 7px 7px 3px;
+}
+.stand-history {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.stand-empty {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 96%;
+  padding: 24px;
+  color: var(--muted);
+}
+.stand-empty h3 {
+  font-size: 1.27rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin: 15px 0 6px;
+}
+.stand-empty p {
+  max-width: 290px;
+  margin: 0;
+}
+.stand-empty-art {
+  width: 83px;
+  height: 74px;
+  border-radius: 26px;
+  display: grid;
+  place-content: center;
+  background: var(--accent);
+  color: var(--link);
+  position: relative;
+  transform: rotate(-8deg);
+}
+.stand-empty-art span {
+  position: absolute;
+  top: 1px;
+  right: 6px;
+  color: var(--coral);
+  font-size: 1.8rem;
+}
+.stand-login,
+.stand-composer {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 14px 16px calc(12px + env(safe-area-inset-bottom));
+}
+.stand-login {
+  gap: 12px;
+  justify-content: space-between;
+}
+.stand-login p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin: 0;
+}
+.stand-login a {
+  flex-shrink: 0;
+}
+.stand-composer form {
+  gap: 8px;
+}
+.stand-composer textarea {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 12px 13px;
+  outline-offset: 0;
+  border: 1px solid var(--line);
+  font: inherit;
+  line-height: 1.45;
+  field-sizing: content;
+  max-height: min(105px, 20dvh);
+  min-height: 46px;
+  border-radius: 15px;
+  resize: none;
+  width: 0;
+  min-width: 0;
+  flex: 1;
+}
+.stand-composer textarea:focus-visible {
+  outline: 2px solid var(--coral);
+}
+.stand-composer form > button {
+  width: 42px;
+  height: 42px;
+  background: var(--soft);
+  border-radius: 13px;
+}
+.stand-composer form .stand-send {
+  background: var(--coral);
+  color: #131d30;
+}
+.stand-hint {
+  margin: 8px 0 0;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+.stand-hint span:last-child {
+  flex-shrink: 0;
+}
+.stand-notice {
+  font-size: 0.87rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  color: var(--link);
+  background: var(--accent);
+  margin: 0;
+}
+.stand-refs > div {
+  gap: 7px;
+  font-size: 0.85rem;
+  padding: 0 0 9px;
+  min-width: 0;
+}
+.stand-refs button {
+  margin-left: auto;
+}
+.stand-refs .cardface {
+  width: 33px;
+  flex-shrink: 0;
+}
+.stand-mentions {
+  display: flex;
+  gap: 9px;
+  overflow: auto;
+  max-width: 100%;
+  margin-bottom: 9px;
+}
+.stand-mentions button {
+  background: var(--soft);
+  border-radius: 15px;
+  font-size: 0.88rem;
+  gap: 9px;
+  white-space: nowrap;
+  padding: 6px 10px;
+}
+.stand-main .stand-share,
+.stand-pin-detail .stand-share,
+.stand-team-select button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+}
+.stand-share > .cardface {
+  width: min(82px, 34%);
+  flex-shrink: 0;
+  margin: 0;
+}
+.stand-share > span:last-child,
+.stand-team-select button > span:last-child {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+  line-height: 1.36;
+}
+.stand-share small,
+.stand-share > span:last-child span,
+.stand-team-select small {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.stand-share b {
+  font-size: 0.86rem;
+  color: var(--link);
+  margin-top: 4px;
+}
+.stand-stack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  width: min(100px, 43%);
+  flex-shrink: 0;
+  min-height: 88px;
+}
+.stand-stack .cardface {
+  width: 56%;
+  flex-shrink: 0;
+  margin: 0;
+}
+.stand-stack .cardface + .cardface {
+  margin-left: -35%;
+}
+.stand-stack .cardface:first-child {
+  transform: rotate(-9deg);
+}
+.stand-stack .cardface:nth-child(2) {
+  z-index: 1;
+}
+.stand-stack .cardface:nth-child(3) {
+  transform: rotate(9deg);
+}
+.stand-profile {
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin-top: 12px;
+}
+.stand-profile > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.stand-profile > span:first-child svg {
+  color: var(--link);
+}
+.stand-profile > button {
+  margin-left: auto;
+}
+.stand-sample {
+  padding: 17px 15px 19px;
+  gap: 18px;
+  background: var(--bg);
+  border-radius: 14px;
+}
+.stand-pin-detail {
+  padding: 14px 0;
+}
+.stand-room .stand-self {
+  background: var(--bg);
+  text-align: left;
+  padding: 16px 23px;
+  gap: 18px;
+  color: var(--ink);
+  max-width: 100%;
+  border: 1px solid var(--line);
+}
+.stand-room .stand-self:hover {
+  border-color: var(--coral);
+}
+.stand-self small {
+  color: var(--link);
+  font-weight: 700;
+}
+.stand-preview-item b {
+  overflow-wrap: anywhere;
+}
+.stand-self > span:last-child,
+.stand-sample > div,
+.stand-options button > span,
+.stand-modrow,
+.stand-blocked {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stand-sample small,
+.stand-consent small,
+.stand-options small,
+.stand-picker small,
+.stand-modrow small {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.38;
+  display: block;
+}
+.stand-options,
+.stand-actions,
+.stand-team-select,
+.stand-blocked {
+  display: grid;
+  gap: 6px;
+  margin: 13px 0;
+}
+.stand-options button,
+.stand-actions button,
+.stand-actions > span,
+.stand-modrow,
+.stand-blocked .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+.stand-options button[aria-pressed="true"] {
+  border-color: var(--coral);
+  background: var(--accent);
+}
+.stand-options button:disabled {
+  opacity: 1;
+  background: var(--bg);
+}
+.stand-options button:disabled .stand-badge {
+  filter: grayscale(0.72);
+}
+.stand-options svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.stand-actions button,
+.stand-actions > span {
+  justify-content: start;
+  min-height: 45px;
+}
+.stand-actions > span {
+  color: var(--muted);
+}
+.stand-actions button:hover,
+.stand-picker button:hover,
+.stand-modrow button:hover,
+.stand-team-select button:hover {
+  background: var(--soft);
+}
+.stand-actions svg {
+  width: 19px;
+  height: 19px;
+}
+.stand-actions .stand-danger {
+  color: var(--link);
+}
+.stand-consent {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 18px;
+}
+.stand-consent small {
+  font-weight: 400;
+  margin-top: 3px;
+}
+.stand-consent input {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  accent-color: var(--link);
+  margin: 2px 0 0;
+}
+.stand-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.stand-picker button {
+  align-self: start;
+  display: grid;
+  gap: 6px;
+  background: transparent;
+  border-radius: 10px;
+  padding: 5px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  font-size: 0.87rem;
+}
+.stand-picker .cardface {
+  width: 100%;
+  margin: 0;
+}
+.stand-blocked,
+.stand-blocked .row {
+  width: 100%;
+}
+.stand-modrow {
+  flex-direction: column;
+  align-items: start;
+  gap: 6px;
+  padding: 12px;
+  margin: 8px 0;
+}
+.stand-modrow > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stand-modrow button {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.stand-modrow p {
+  margin: 0;
+}
+.stand-drawer .modal {
+  max-width: min(500px, calc(100vw - 22px));
+}
+.stand-drawer .modal.wide {
+  max-width: min(700px, calc(100vw - 22px));
+}
+.stand-drawer .modal h2 {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stand-drawer[open] {
+    animation: stand-enter 0.19s ease-out;
+  }
+  .stand-flash .stand-main {
+    animation: stand-locate 1.1s ease-out;
+  }
+  @keyframes stand-enter {
+    from {
+      opacity: 0.3;
+      transform: translateX(12px);
+    }
+  }
+  @keyframes stand-locate {
+    from {
+      box-shadow: 0 0 0 2px var(--coral);
+    }
+  }
+}
+@media (max-width: 1490px) {
+  .stand-fab b {
+    display: none;
+  }
+  .stand-fab {
+    padding: 0;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    right: 13px;
+  }
+}
+@media (max-width: 1300px) and (min-width: 961px) {
+  .stand-peek > .btn {
+    margin-right: 36px;
+  }
+}
+@media (max-width: 960px) {
+  .stand-peek {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+  .stand-preview-list,
+  .stand-intro-text {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 760px) {
+  .stand-fab {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  .stand-drawer {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    top: var(--stand-y, 0px);
+    right: 0;
+    width: 100%;
+    height: var(--stand-h, 100dvh);
+  }
+  .stand-head {
+    padding: calc(12px + env(safe-area-inset-top)) 10px 12px 15px;
+    gap: 7px;
+  }
+  .stand-peek {
+    padding: 14px;
+    gap: 9px;
+  }
+  .stand-peek-intro {
+    gap: 9px;
+  }
+  .stand-peek-intro p {
+    display: none;
+  }
+  .stand-peek-intro h2 {
+    font-size: 1.16rem;
+  }
+  .stand-peek .stand-mark {
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+  }
+  .stand-peek .stand-mark svg {
+    width: 20px;
+  }
+  .stand-peek > .btn {
+    font-size: 0.86rem;
+    padding: 9px 12px;
+    min-height: 40px;
+  }
+  .stand-preview-item {
+    gap: 8px;
+    padding-inline: 1px;
+  }
+  .stand-profile {
+    padding: 12px;
+  }
+  .stand-profile > button {
+    margin: 0;
+  }
+  .stand-profile > span:first-child {
+    width: 100%;
+  }
+  .stand-stream {
+    padding: 5px 12px 10px;
+  }
+  .stand-message {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .stand-avatar .fan-portrait.mini {
+    --d: 49px;
+  }
+  .stand-avatar {
+    margin-top: 6px;
+  }
+  .stand-composer,
+  .stand-login {
+    padding: 12px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .stand-composer form {
+    gap: 6px;
+  }
+  .stand-head h2 {
+    font-size: 1.25rem;
+  }
+  .stand-meta button {
+    min-height: 33px;
+  }
+  .stand-prize .stand-badge {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 390px) {
+  .stand-prize {
+    gap: 3px;
+  }
+  .stand-main {
+    padding-inline: 9px;
+  }
+  .stand-peek .stand-mark {
+    display: none;
+  }
+  .stand-head button {
+    width: 32px;
+    height: 32px;
+  }
+  .stand-head {
+    gap: 5px;
+  }
+  .stand-composer textarea {
+    padding-inline: 9px;
+  }
+  .stand-profile > button {
+    font-size: 0.8rem;
+  }
+  .stand-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stand-main .stand-share {
+    padding: 8px;
+    gap: 9px;
+  }
+  .stand-badge {
+    padding: 3px 6px;
+    gap: 3px;
+  }
+}
+@media (max-height: 460px) {
+  .stand-head {
+    padding-block: 6px;
+  }
+  .stand-head small,
+  .stand-hint,
+  .stand-head .stand-mark {
+    display: none;
+  }
+  .stand-composer {
+    padding-block: 6px;
+  }
+  .stand-mentions {
+    margin-bottom: 4px;
+  }
+  .stand-empty {
+    min-height: 0;
+    padding: 8px;
+  }
+  .stand-empty-art {
+    display: none;
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci --include=dev",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/nac-xuc-xac",
+      "destination": "/album",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/album",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cam-bong",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hanh-trinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cua-hang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ca-nhan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nhiem-vu",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nhap-code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/xep-hang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/doi-hinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cong-dong",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tui-do",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/su-kien",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lich-su-cap-nhat",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/fan-room",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dang-nhap",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dang-xuat",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(),microphone=(),geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: blob: data:; connect-src 'self' https://images.fotmob.com https://a.espncdn.com; font-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/football/refresh",
+      "schedule": "0 17 * * *"
+    }
+  ]
+}

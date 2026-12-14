@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vercel/
+.cam-build/
+.env*
+.dev.vars*
+*.sqlite*
+*.log
+*.key
+*.pem
+*.tsbuildinfo
+
+Cam-*-RIENG*
+*.sqlite
+*.cam

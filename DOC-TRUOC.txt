@@ -1,0 +1,77 @@
+CẢM. 1.5  |  VERCEL  |  14.12.2026
+
+PHÁT HÀNH TỪ MÁY TÍNH
+
+1. Giải nén vào thư mục mới, cài Node.js 24. Mở Terminal tại thư mục có
+   vercel.json, package.json và api. Chạy lần lượt
+
+   npx vercel login
+   npx vercel link
+
+   Chọn tài khoản của bạn và tạo dự án riêng cho Cảm. Chọn thư mục hiện tại
+   (./) làm thư mục gốc. Nếu được hỏi, chọn framework Other.
+
+2. Vào dự án trên https://vercel.com/dashboard rồi chọn Storage → Create
+   Database → Blob → Private. Kết nối kho này với dự án cho Production.
+   Kiểm tra biến BLOB_READ_WRITE_TOKEN đã có trong Environment Variables.
+   Để nguyên tên biến. Giữ token ở máy chủ và ngoài mã nguồn.
+   Nếu chạy Preview, hãy dùng kho riêng cho môi trường đó.
+
+3. Quay lại Terminal, kiểm tra đúng dự án rồi chạy
+
+   npx vercel --prod
+
+   Vercel sẽ cài thư viện, build giao diện và triển khai các API. Gửi cả
+   dự án từ thư mục gốc. Riêng thư mục dist chỉ chứa giao diện và ảnh.
+   Nếu đã deploy trước khi nối Blob, chạy lại lệnh trên sau khi nối.
+
+DÙNG GIT
+
+Đẩy nội dung đã giải nén vào kho riêng tư, nhập kho vào Vercel, chọn
+thư mục chứa vercel.json, Node.js 24 và framework Other. Kết nối Blob
+như bước 2 rồi Redeploy. Cấu hình build nằm trong vercel.json.
+
+SAU KHI PHÁT HÀNH
+
+• Mở đường dẫn production, tạo tài khoản và lưu riêng mã khôi phục.
+  Cảm. dùng tên đăng nhập và mật khẩu. Mã khôi phục chỉ hiện lúc đăng ký
+  và sau khi đổi mật khẩu bằng mã. Mỗi lần đổi sẽ hủy các phiên cũ.
+• Mở Túi đồ, điểm danh, thử đăng xuất rồi đăng nhập lại để kiểm tra.
+  Web và người dùng cũ được giữ nguyên ở nơi cũ. Gói này khởi tạo mới.
+• Để quản trị Khán đài, lấy ID công khai ở cuối trang Cá nhân của bạn
+  trên web mới. Thêm biến CAM_FOUNDER_ID cho Production rồi Redeploy.
+  Bỏ trống biến này nếu chưa cần quyền quản trị.
+• Lịch đồng bộ hằng ngày đặt trong vercel.json lúc 17 giờ UTC, tức 0 giờ
+  Việt Nam. Thời điểm chạy thực tế phụ thuộc gói Vercel và nguồn thể thao.
+• Kho riêng lưu dữ liệu dạng SQLite nén trong đường dẫn có đuôi
+  /live/world-v1.cam. Sao lưu tệp này định kỳ vào nơi riêng tư. Không
+  chia sẻ tệp vì có dữ liệu tài khoản. Giữ nguyên dự án và kho khi cập nhật.
+  Mỗi lần ghi sẽ thay toàn bộ tệp sau khi kiểm tra phiên bản. Cách này phù
+  hợp nhóm nhỏ. Theo dõi Usage và chi phí trước khi mở rộng số người chơi.
+• Nếu thấy “Chưa thể kết nối”, kiểm tra chế độ Private, biến môi trường
+  Production, Node.js 24 và nhật ký Functions. Cập nhật biến rồi Redeploy.
+
+KIỂM TRA CỤC BỘ
+
+   npm ci
+   npm run build
+   npm run check
+   npm test
+   npm run dev
+
+Bản dev dùng hồ sơ mẫu tạm thời ở http://127.0.0.1:4196. Dữ liệu mẫu
+mất khi dừng. Kiểm thử tự động dùng kho mô phỏng, không cần token thật.
+
+MÃ NGUỒN
+
+nguon-goc chứa ứng dụng, dữ liệu mùa thẻ, ảnh, font và mã gốc của Cảm. 1.5.
+client chứa giao diện đăng nhập. server chứa xác thực và lưu trữ.
+api chứa 7 điểm vào của Vercel Functions. tools/build.mjs tự tạo lại
+runtime/handler.mjs khi build. Sửa mã nguồn rồi chạy npm run build
+trước khi gửi thay đổi lên Git.
+
+Tài liệu
+https://vercel.com/docs/cli/link
+https://vercel.com/docs/cli/deploying-from-cli
+https://vercel.com/docs/vercel-blob/private-storage
+https://vercel.com/docs/cron-jobs

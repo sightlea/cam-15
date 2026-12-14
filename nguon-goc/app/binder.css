@@ -1,0 +1,772 @@
+.collection-mode.tabs {
+  margin: 0 0 15px;
+}
+.season-covers .book-cover {
+  border-radius: 8px 17px 17px 8px;
+  padding-left: 8%;
+  margin: 0 0 7px;
+  box-shadow:
+    inset 4px 0 2px #ffffff30,
+    inset 16px 0 0 #0002,
+    inset 18px 0 0 #ffffff33,
+    0 2px #eeeaf2,
+    0 3px #aab1c1,
+    0 5px #fffe,
+    0 7px var(--edge),
+    1px 12px 14px #15204721;
+}
+.book-cover .cover-copy {
+  padding-left: 3px;
+}
+.vault-grid .vault-club {
+  box-shadow:
+    inset 6px 0 var(--ink),
+    inset 9px 0 var(--soft),
+    0 2px var(--line),
+    0 4px var(--paper),
+    0 5px var(--line);
+  border-radius: 5px 12px 12px 5px;
+  padding-left: 21px;
+  margin-bottom: 4px;
+}
+.vault-grid .vault-club:hover {
+  box-shadow:
+    inset 6px 0 var(--coral),
+    inset 9px 0 var(--soft),
+    0 3px 10px #1828451f;
+}
+.book-search {
+  margin: 14px 0;
+}
+.book-search summary {
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--link);
+  width: fit-content;
+}
+.binder {
+  scroll-margin-top: 16px;
+  margin: 14px 0 22px;
+}
+.binder-controls,
+.turn-controls,
+.view-layout,
+.turn-controls button,
+.binder-foot,
+.leaf-head,
+.leaf-head a,
+.leaf-head strong,
+.slot-meta,
+.paper-page footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.binder-controls,
+.binder-foot,
+.leaf-head,
+.paper-page footer {
+  justify-content: space-between;
+}
+.turn-controls {
+  gap: 5px;
+}
+.turn-controls select,
+.turn-controls button,
+.view-layout {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 0.86rem;
+  min-height: 36px;
+  padding: 6px 11px;
+  font-weight: 700;
+}
+.turn-controls select {
+  padding-right: 30px;
+}
+.binder-foot {
+  color: var(--muted);
+  margin: 20px auto 12px;
+  max-width: 420px;
+  font-size: 0.86rem;
+}
+.binder-note {
+  text-align: center;
+  font-size: 0.8rem;
+}
+.spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  isolation: isolate;
+  position: relative;
+  padding: 10px 12px 14px;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 2px #ffffffbf,
+    inset 0 -2px 1px #0006,
+    0 8px 20px #101a3825;
+  background: linear-gradient(
+    130deg,
+    var(--pack-base),
+    var(--pack-aura) 34%,
+    var(--pack-base) 51%,
+    var(--pack-aura) 95%
+  );
+  margin: 14px 0;
+}
+.spread:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 12px;
+  pointer-events: none;
+  border: 1px dashed #ffffff70;
+}
+.spread.solo {
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+  max-width: 680px;
+}
+.paper-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+  border-radius: 8px 14px 14px 8px;
+  padding: 21px 21px 12px 30px;
+  background:
+    linear-gradient(90deg, #090d3a29 0, transparent 7%),
+    radial-gradient(var(--line) 0.5px, transparent 0.7px) 0 0/7px 7px,
+    var(--paper);
+  box-shadow:
+    0 2px 0 #9fa5ae,
+    0 3px 0 #e4e8f0,
+    0 5px 0 #9da3b5;
+}
+.spread:not(.solo) .paper-page:first-child {
+  border-radius: 12px 7px 7px 12px;
+  padding: 21px 30px 12px 21px;
+  background:
+    linear-gradient(270deg, #090d3a29 0, transparent 7%),
+    radial-gradient(var(--line) 0.5px, transparent 0.7px) 0 0/7px 7px,
+    var(--paper);
+}
+.rings {
+  position: absolute;
+  pointer-events: none;
+  inset: 9% auto 9% 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.rings i {
+  width: 33px;
+  height: 8px;
+  border: 1px solid #45556f;
+  border-radius: 30px;
+  background: linear-gradient(#758392, #fff 33%, #bbc3d4 63%, #4c5861);
+  box-shadow: 0 2px 3px #0e1a3077;
+}
+.rings i:before,
+.rings i:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -3px;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-3px);
+  background: #121934;
+  box-shadow: 0 0 0 1px #b6becc;
+  border-radius: 50%;
+}
+.rings i:after {
+  left: auto;
+  right: -3px;
+}
+.leaf-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.leaf-head a {
+  min-width: 0;
+  line-height: 1.18;
+}
+.leaf-head .clubbadge {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.leaf-head strong {
+  font-size: 1.16rem;
+  letter-spacing: -0.035em;
+  margin-top: 4px;
+  gap: 4px;
+}
+.leaf-head small {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.leaf-have {
+  border-radius: 6px;
+  background: var(--pack-base);
+  color: var(--pack-bright);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+}
+.leaf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px 12px;
+  align-items: start;
+}
+.book-slot {
+  display: block;
+  min-width: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.slot-pocket {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  border-radius: 10px;
+  padding: 3.5px;
+  background: linear-gradient(140deg, #ffffff, #e4ebf3 45%, #fffe 46%, #eceef7);
+  box-shadow:
+    0 0 0 1px #9aa5bb73,
+    inset 0 1px 6px #151a3b24,
+    0 3px 5px #10193420;
+}
+.slot-pocket:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    132deg,
+    transparent 10%,
+    #fff1 23%,
+    transparent 23.2%,
+    transparent 73%,
+    #fff1 73.2%,
+    transparent 94%
+  );
+  box-shadow: inset 0 0 0 1px #fff4;
+}
+.book-slot .cardface {
+  width: 100%;
+  box-shadow: none;
+  border-radius: 7px;
+}
+.book-slot .cardbottom strong {
+  font-size: clamp(0.97rem, 1.55vw, 1.6rem);
+}
+.missing .slot-pocket {
+  background: linear-gradient(125deg, #465269, #191e2a);
+  box-shadow:
+    0 0 0 1px #202232,
+    inset 0 0 9px #0005;
+}
+.missing .cardface {
+  filter: grayscale(1) brightness(0.23) blur(1.2px);
+}
+.slot-lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  color: white;
+  text-shadow: 0 1px 5px #040716;
+  background: linear-gradient(135deg, #101b2c1a, #0b102277);
+}
+.slot-lock svg {
+  opacity: 0.8;
+  width: 20px;
+}
+.slot-lock strong {
+  font-family: Field, sans-serif;
+  letter-spacing: 0.05em;
+  font-size: clamp(1.1rem, 1.92vw, 1.9rem);
+}
+.book-slot .slot-meta {
+  margin: 8px 0 4px;
+  font-size: 0.71rem;
+  gap: 4px;
+  color: var(--muted);
+}
+.slot-meta > span:first-child {
+  font-family: Field, sans-serif;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+.book-slot.missing .slot-meta > span:first-child {
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: normal;
+}
+.slot-meta > span:last-child {
+  margin-left: auto;
+}
+.slot-meta svg {
+  stroke-width: 3;
+  color: #239052;
+}
+.slot-name {
+  display: block;
+  font-size: 0.87rem;
+  line-height: 1.32;
+}
+.book-slot.dim {
+  opacity: 0.34;
+}
+.book-slot:hover .slot-pocket,
+.focus-slot .slot-pocket {
+  box-shadow:
+    0 0 0 3px var(--coral),
+    0 4px 13px #090b2e30;
+}
+.leaf-stamp {
+  align-self: center;
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  font-family: Field, sans-serif;
+  font-size: 1.1rem;
+  color: var(--muted);
+  opacity: 0.52;
+  transform: rotate(-8deg);
+}
+.leaf-stamp .clubbadge {
+  width: 74px;
+  height: 74px;
+  filter: grayscale(1);
+  margin-bottom: 10px;
+}
+.leaf-stamp span {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+}
+.paper-page footer {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 0.74rem;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.paper-page footer > span:first-child {
+  font-weight: 700;
+}
+.paper-page footer > span:first-child span {
+  color: var(--coral);
+}
+@media (max-width: 990px) {
+  .spread {
+    padding: 8px 9px 12px;
+  }
+  .paper-page,
+  .spread:not(.solo) .paper-page:first-child {
+    padding: 15px 18px 11px;
+    gap: 12px;
+  }
+  .rings i {
+    width: 22px;
+    height: 6px;
+  }
+  .rings i:before,
+  .rings i:after {
+    width: 9px;
+    height: 9px;
+  }
+  .leaf-grid {
+    gap: 11px 8px;
+  }
+  .book-slot .slot-meta {
+    font-size: 0.62rem;
+    gap: 1px;
+  }
+  .book-slot .slot-meta > span:first-child {
+    font-size: 0.75rem;
+  }
+  .slot-name {
+    font-size: 0.78rem;
+  }
+  .book-slot .cardtop {
+    left: 5px;
+    top: 6px;
+    right: 5px;
+  }
+  .book-slot .cardtop small,
+  .book-slot .cardbottom span {
+    display: none;
+  }
+  .book-slot .cardbottom {
+    left: 6px;
+    bottom: 6px;
+    right: 5px;
+  }
+  .book-slot .cardnum {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 755px) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    max-width: 560px;
+    margin-inline: auto;
+    padding: 7px 7px 11px 12px;
+  }
+  .paper-page,
+  .spread:not(.solo) .paper-page:first-child {
+    padding: 15px 12px 9px 19px;
+    border-radius: 5px 10px 10px 5px;
+    background: linear-gradient(90deg, #17244320, transparent 8%), var(--paper);
+  }
+  .rings {
+    left: 11px;
+    inset-block: 6%;
+  }
+  .rings i {
+    width: 17px;
+  }
+  .leaf-stamp {
+    display: none;
+  }
+  .turn-controls select,
+  .turn-controls button,
+  .view-layout {
+    font-size: 0.77rem;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .turn-controls select {
+    padding-right: 23px;
+  }
+  .leaf-head strong {
+    font-size: 1rem;
+  }
+  .leaf-head .clubbadge {
+    width: 33px;
+    height: 33px;
+  }
+  .leaf-head small {
+    font-size: 0.68rem;
+  }
+  .leaf-head {
+    padding-bottom: 10px;
+  }
+  .leaf-grid {
+    gap: 12px 8px;
+  }
+  .book-slot .slot-meta {
+    font-size: 0.64rem;
+  }
+  .binder-controls,
+  .binder-foot {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .book-slot .slot-pocket {
+    padding: 2px;
+    border-radius: 7px;
+  }
+  .book-slot .cardface {
+    border-radius: 5px;
+  }
+  .book-slot .cardtop span {
+    font-size: 0.58rem;
+  }
+  .binder-note {
+    font-size: 0.75rem;
+  }
+  .book-slot .cardbottom strong {
+    font-size: clamp(0.73rem, 3.5vw, 1.2rem);
+  }
+  .book-slot .cardnum {
+    font-size: 1rem;
+    top: 25px;
+    left: 5px;
+  }
+  .slot-name {
+    font-size: 0.73rem;
+  }
+  .vault-grid .vault-club {
+    padding-block: 12px;
+  }
+  .book-slot .cardframe {
+    inset: 3px;
+  }
+  .collection-mode.tabs {
+    margin: 0 0 10px;
+  }
+}
+@media (max-width: 420px) {
+  .book-slot .slot-meta > span:last-child {
+    display: none;
+  }
+  .slot-lock svg {
+    width: 16px;
+  }
+  .turn-controls select {
+    max-width: 145px;
+  }
+  .binder-controls {
+    gap: 3px;
+  }
+  .view-layout {
+    font-size: 0.73rem;
+  }
+  .book-slot .slot-meta {
+    margin-top: 5px;
+  }
+}
+.cover-count {
+  display: block;
+  position: relative;
+}
+.copy-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  background: #dd203a;
+  color: #fff;
+  font:
+    700 0.82rem/1 "Be Vietnam Pro",
+    sans-serif;
+  border: 2px solid white;
+  border-radius: 999px;
+  box-shadow: 0 2px 5px #20051a55;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.cover-count .copy-badge,
+.flipfront .copy-badge {
+  top: -7px;
+  right: -6px;
+}
+.book-claim {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  background: #ffdb8a;
+  color: #42250a;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 18px;
+  font-size: 0.8rem;
+}
+.album-rewards {
+  margin: 18px 0 14px;
+  padding: 16px 18px 14px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  container-type: inline-size;
+}
+.reward-summary,
+.reward-summary h2,
+.reward-rail button > *,
+.book-claim {
+  display: flex;
+  align-items: center;
+}
+.reward-summary {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.reward-summary h2 {
+  font-size: 1.04rem;
+  margin: 0;
+  gap: 8px;
+}
+.reward-summary h2 svg {
+  color: var(--link);
+}
+.reward-summary > span {
+  font-size: 0.85rem;
+  color: var(--link);
+  font-weight: 700;
+}
+.reward-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 13px 0 10px;
+}
+.reward-rail.long {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.reward-rail button {
+  display: grid;
+  text-align: center;
+  gap: 5px;
+  padding: 10px 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--muted);
+  opacity: 1;
+}
+.reward-rail button > * {
+  justify-content: center;
+  gap: 4px;
+}
+.reward-rail button > span,
+.reward-rail button > small {
+  font-size: 0.82rem;
+}
+.reward-rail button > b {
+  font-size: 1.02rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.reward-rail button > b svg,
+.reward-rail .complete-goal span svg {
+  color: #b77212;
+  fill: #ffde8a;
+  stroke-width: 1.7;
+}
+.reward-rail button > small {
+  font-size: 0.76rem;
+  min-height: 24px;
+}
+.reward-rail .complete-goal {
+  background: linear-gradient(150deg, #ffa82024, var(--paper));
+  border-color: #d4a744ab;
+}
+.reward-rail .upcoming {
+  color: var(--link);
+  background: var(--accent);
+  border-color: var(--coral);
+}
+.reward-rail .claimable {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--coral);
+}
+.reward-rail .claimable small {
+  color: #1e1921;
+  background: var(--coral);
+  margin: 0 6px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.reward-rail .claimable:hover {
+  box-shadow: 0 0 0 2px var(--coral);
+}
+.reward-rail .redeemed {
+  background: #37bd8817;
+  border-color: #38ac7a66;
+}
+.reward-rail .redeemed small {
+  color: #147549;
+  font-weight: 700;
+}
+[data-theme="dark"] .reward-rail .redeemed small {
+  color: #7dffc0;
+}
+.album-rewards p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+@container (max-width:780px) {
+  .reward-rail.long {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (max-width:470px) {
+  .reward-rail {
+    gap: 6px;
+  }
+  .reward-rail button {
+    gap: 2px;
+  }
+  .reward-rail button > b {
+    font-size: 0.91rem;
+  }
+  .reward-rail button > span,
+  .reward-rail button > small {
+    font-size: 0.75rem;
+  }
+  .reward-rail button > * {
+    gap: 2px;
+  }
+  .reward-rail button > b svg {
+    width: 13px;
+  }
+  .reward-rail .claimable small {
+    margin: 0 2px;
+  }
+  .reward-summary h2 {
+    font-size: 0.98rem;
+  }
+  .reward-summary > span {
+    font-size: 0.78rem;
+  }
+  .album-rewards p {
+    font-size: 0.78rem;
+  }
+}
+@container (max-width:300px) {
+  .reward-rail button > b svg,
+  .reward-rail button > small svg {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .album-rewards {
+    padding: 12px 10px;
+  }
+  .slot-pocket .copy-badge {
+    min-width: 21px;
+    height: 21px;
+    font-size: 0.75rem;
+    padding: 0 3px;
+  }
+}
+.cover-copy strong:has(.book-claim) {
+  align-items: start;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+@container (max-width:300px) {
+  .reward-rail .complete-goal span svg {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  .turn-controls select {
+    max-width: 122px;
+    padding-left: 7px;
+  }
+  .view-layout {
+    padding-inline: 8px;
+  }
+}

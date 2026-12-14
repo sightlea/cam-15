@@ -1,0 +1,31 @@
+{
+  "name": "cam-vercel",
+  "version": "1.5.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "dev": "node tools/dev.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@types/node": "24",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.180.0",
+    "esbuild": "0.27.4",
+    "typescript": "5.9.3"
+  }
+}

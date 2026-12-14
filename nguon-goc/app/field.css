@@ -1,0 +1,384 @@
+.field-board {
+  width: 100%;
+  max-width: 880px;
+  min-width: 0;
+  margin-inline: auto;
+  container-type: inline-size;
+  color: #f4fff7;
+  background: #09262e;
+  border: 5px solid #09262e;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 7px 18px #0b35241a;
+}
+.field-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px 13px;
+}
+.field-bar svg {
+  color: #9fefc8;
+  flex: none;
+}
+.field-bar strong {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.field-bar span {
+  margin-left: auto;
+  color: #beead9;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.field-bar b {
+  color: #122932;
+  background: #a7f2cf;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+.pitch {
+  --tile: 72px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column-reverse;
+  padding: clamp(30px, 5.4cqi, 46px) 3.5% clamp(21px, 4.5cqi, 38px);
+  gap: clamp(13px, 2.8cqi, 23px);
+  overflow: hidden;
+  background: #126445;
+  border-radius: 5px 5px 12px 12px;
+}
+.pitch.compact-lines {
+  --tile: 60px;
+  gap: clamp(8px, 1.5cqi, 14px);
+}
+.pitch-turf {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.pitchrow {
+  display: grid;
+  align-items: start;
+  gap: 3px;
+}
+.pitchspot,
+.bench button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  position: relative;
+  min-width: 0;
+  line-height: 1.12;
+  padding: 0;
+  container-type: inline-size;
+  text-align: center;
+}
+.pitchspot {
+  color: white;
+}
+.pitchspot:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.pitch-card,
+.pitch-null {
+  display: block;
+  flex: none;
+  position: relative;
+  height: min(var(--tile), 123cqi);
+  aspect-ratio: 3/4;
+  border-radius: 6px;
+}
+.pitch-card.pitch-europe {
+  aspect-ratio: 100/163;
+}
+.pitch-card,
+.pitch-null,
+.squad-pick-art {
+  transition: transform 0.16s ease-out;
+}
+.pitch-card {
+  box-shadow:
+    0 2px 2px #022e1a6b,
+    0 7px 10px #001a174d;
+}
+.pitch-card *,
+.pitch-null * {
+  pointer-events: none;
+}
+.pitch-card .cardface,
+.squad-pick-art .cardface {
+  width: 100%;
+  text-align: left;
+  border-radius: 5px;
+}
+.pitch-card .cardface:not(.uclface),
+.squad-pick-art .cardface:not(.uclface) {
+  container-type: inline-size;
+  border-width: 1px;
+}
+:is(.pitch-card, .squad-pick-art) .cardframe {
+  inset: 3.2cqi;
+  border-radius: 2px;
+}
+:is(.pitch-card, .squad-pick-art) .cardtop {
+  padding: 6cqi 7cqi 0;
+  align-items: center;
+}
+:is(.pitch-card, .squad-pick-art) .cardtop span {
+  font-size: 10cqi;
+  border-width: 1px;
+}
+:is(.pitch-card, .squad-pick-art) .cardtop small {
+  font-size: 6.3cqi;
+}
+:is(.pitch-card, .squad-pick-art) .cardnum {
+  font-size: 20cqi;
+  top: 20cqi;
+  left: 7cqi;
+}
+:is(.pitch-card, .squad-pick-art) .cardbottom {
+  left: 7cqi;
+  right: 6cqi;
+  bottom: 8cqi;
+}
+:is(.pitch-card, .squad-pick-art) .cardbottom span {
+  font-size: 6.1cqi;
+  letter-spacing: 0.01em;
+}
+:is(.pitch-card, .squad-pick-art) .cardbottom strong {
+  font-size: var(--mini-n, 13cqi);
+  margin-top: 2cqi;
+}
+:is(.pitch-card, .squad-pick-art, .release-stack) .ucl-plate .clubbadge {
+  min-width: 0;
+}
+.pitchspot:not(:disabled):hover .pitch-card,
+.pitchspot:not(:disabled):hover .pitch-null,
+.bench button:hover .pitch-card {
+  transform: translateY(-3px);
+  outline: 2px solid #ffc27a;
+}
+.pitch-null {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed #d9ffedd9;
+  background: linear-gradient(155deg, #d2ffea35, #04191f33);
+  color: #fff;
+}
+.pitch-null svg {
+  padding: 4px;
+  background: #093a32a8;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+}
+.captain-mark {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  z-index: 1;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #ffda67;
+  color: #17242a;
+  border: 1.5px solid #fff1bd;
+  box-shadow: 0 1px 4px #00151f66;
+}
+.pitch-name {
+  display: block;
+  position: relative;
+  max-width: 100%;
+  padding: 4px 7px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-size: 0.86rem;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  white-space: normal;
+  letter-spacing: -0.018em;
+}
+.pitchspot .pitch-name {
+  background: #081e29e6;
+  color: white;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px #042d2744;
+}
+.pitchspot:not(.has) .pitch-name {
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: #effff2;
+  background: #03251ed1;
+}
+.pitchspot:has(.captain-mark) .pitch-name {
+  color: #ffe184;
+}
+.bench {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 0 14px;
+  --tile: 80px;
+}
+.bench .pitch-null {
+  color: var(--ink);
+  border-color: var(--muted);
+  background: var(--soft);
+}
+.bench .pitch-null svg {
+  background: var(--paper);
+}
+.bench .pitch-name {
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+.squad-pick-art {
+  position: relative;
+  width: 38px;
+  flex: none;
+}
+.squad-pick-art .copy-badge {
+  top: -5px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  font-size: 0.73rem;
+  padding: 0 2px;
+}
+.playerlist button > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.playerlist button {
+  padding: 10px;
+  gap: 12px;
+}
+.playerlist > button > small {
+  flex-shrink: 0;
+}
+.formation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+.formation-grid button {
+  min-height: 43px;
+  border-radius: 9px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.formation-grid button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--link);
+  border-color: var(--coral);
+}
+.squadside p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+@container (max-width:135px) {
+  .pitch-name {
+    font-size: 0.79rem;
+    padding: 3px 4px;
+    line-height: 1.18;
+  }
+}
+@container (max-width:90px) {
+  .pitch-name {
+    font-size: 0.75rem;
+    padding: 3px 2px;
+  }
+  .captain-mark {
+    width: 17px;
+    height: 17px;
+    font-size: 0.7rem;
+    left: -3px;
+    top: -4px;
+  }
+  .bench .pitch-name {
+    font-size: 0.75rem;
+  }
+}
+@container (max-width:450px) {
+  .field-bar {
+    padding: 8px 8px 11px;
+    gap: 6px;
+  }
+  .field-bar strong {
+    font-size: 0.9rem;
+  }
+  .field-bar b,
+  .field-bar span {
+    font-size: 0.77rem;
+  }
+  .pitchrow {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pitch-card,
+  .pitch-null {
+    transition: none;
+  }
+}
+
+.pitch-name > span {
+  display: block;
+  min-width: min-content;
+  transform-origin: left center;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+@container (max-width:110px) {
+  .pitch-name > span {
+    font-family: Field, "Be Vietnam Pro", sans-serif;
+    font-size: 0.86rem;
+    letter-spacing: 0;
+  }
+}
+@container (min-width:460px) {
+  .pitch {
+    --tile: 88px;
+  }
+  .pitch.compact-lines {
+    --tile: 74px;
+  }
+}
+@container (min-width:600px) {
+  .pitch {
+    --tile: 99px;
+  }
+  .pitch.compact-lines {
+    --tile: 82px;
+  }
+}
+.sheet-preview {
+  display: block;
+  margin: 15px auto 0;
+  max-height: 58svh;
+  width: auto;
+  max-width: 100%;
+  border-radius: 9px;
+}

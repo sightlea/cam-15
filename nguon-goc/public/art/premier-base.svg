@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <defs>
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="28" y1="9" x2="251" y2="412">
+      <stop stop-color="#9584ce"/><stop offset=".08" stop-color="#fff"/><stop offset=".19" stop-color="#e1d9fc"/><stop offset=".28" stop-color="#8478bf"/><stop offset=".42" stop-color="#d9e5ff"/><stop offset=".5" stop-color="#fcfafc"/><stop offset=".63" stop-color="#a5a0d7"/><stop offset=".78" stop-color="#fff"/><stop offset=".89" stop-color="#9e8ecc"/><stop offset="1" stop-color="#e2dcff"/>
+    </linearGradient>
+    <linearGradient id="inlay" x2=".6" y2="1">
+      <stop stop-color="#462589"/><stop offset=".45" stop-color="#210f49"/><stop offset=".8" stop-color="#482784"/><stop offset="1" stop-color="#20103f"/>
+    </linearGradient>
+    <linearGradient id="foil" x2="1" y2=".25">
+      <stop stop-color="#625399"/><stop offset=".42" stop-color="#f4fffb"/><stop offset=".49" stop-color="#b5a5eb"/><stop offset="1" stop-color="#6c5b9e"/>
+    </linearGradient>
+    <radialGradient id="velvet" cx=".46" cy=".34" r=".68">
+      <stop stop-color="#ccbcff"/><stop offset=".4" stop-color="#8762ce"/><stop offset=".75" stop-color="#442082"/><stop offset="1" stop-color="#241047"/>
+    </radialGradient>
+    <pattern id="engraving" width="4.5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+      <path d="M0 0v5" stroke="#c5d5ff" stroke-width="1.1" opacity=".18"/>
+    </pattern>
+    <path id="field" d="M150 33Q88 54 32 54v265q0 23 22 28l96 26 96-26q22-5 22-28V54Q212 54 150 33Z"/>
+    <clipPath id="area"><use href="#field"/></clipPath>
+    <g id="rail">
+      <path d="M23 78 8 66l7 77-3 24 6 78-8 20 10 83 15-31z" fill="#27134f" stroke="#bfb0e8" stroke-width="2"/>
+      <path d="m11 72 19 18-10 109zm1 196 15-23-6 96z" fill="url(#foil)"/>
+      <path d="m8 125 9 20-2 22zm0 155 12-15-4 41z" fill="#8dffe5"/>
+      <path d="M24 306 4 329l18 5 8 20 11-22z" fill="#7763b5"/>
+      <path d="m24 306-3 22-17 1zM21 328l9 26 3-16z" fill="#fff"/>
+      <path d="M4 329l17-1 1 6zM21 328l3-22 9 32z" fill="#d6c5f7"/>
+    </g>
+    <g id="wing">
+      <path d="M22 53 103 178 33 125z" fill="#f2eaff" opacity=".17"/>
+      <path d="M22 82l73 115-64-49z" fill="url(#engraving)"/>
+      <path d="M21 114l80 102-75-43z" fill="#492193" opacity=".3"/>
+      <path d="M29 131l114 137L25 187z" fill="#c4b2ff" opacity=".36"/>
+      <path d="M22 142l113 121-114-76z" fill="#46238a" opacity=".75"/>
+      <path d="M27 188 141 281 24 219z" fill="#9987e0" opacity=".42"/>
+      <path d="M22 242l128 45-126-84z" fill="url(#engraving)"/>
+      <path d="m25 151 55 64-53-50z" fill="#a5ffea" opacity=".75"/>
+      <path d="M28 86l41 65M23 189l116 88M30 247l118 53" stroke="#e4ddff" opacity=".48"/>
+    </g>
+  </defs>
+  <use href="#rail"/><use href="#rail" transform="translate(300) scale(-1 1)"/>
+  <path d="M150 19C111 32 67 42 19 39l4 282q0 30 26 36l101 31 101-31q26-6 26-36l4-282C233 42 189 32 150 19Z" fill="url(#inlay)" stroke="#221343" stroke-width="6"/>
+  <path d="M150 19C111 32 67 42 19 39l4 282q0 30 26 36l101 31 101-31q26-6 26-36l4-282C233 42 189 32 150 19Z" stroke="url(#silver)" stroke-width="4.5"/>
+  <path d="M150 29Q84 50 28 49v270q0 26 25 32l97 27 97-27q25-6 25-32V49q-56 1-122-20Z" stroke="url(#silver)" stroke-width="1.7"/>
+  <use href="#field" fill="url(#velvet)"/>
+  <g clip-path="url(#area)">
+    <use href="#wing"/><use href="#wing" transform="translate(300) scale(-1 1)"/>
+    <path fill="#210d46" opacity=".52" d="M11 300l131-69 134 63v90H11z"/>
+    <path fill="url(#engraving)" d="M25 350v-55l125 95 124-95v60l-125 45z"/>
+    <path d="M43 299h70l7 5M180 304l7-5h70" stroke="#aaa3df" stroke-width="1.4"/>
+    <path d="M41 300h54l-40 3zM259 300h-54l40 3z" fill="#deebff"/>
+    <path d="M38 337l69 20-47-8zm224 0-69 20 47-8z" fill="#92f8d7"/>
+  </g>
+  <use href="#field" stroke="#ddd3fb" stroke-width="1"/>
+  <path d="m123 369 27 8 27-8-27 15z" fill="#96ffe4"/>
+  <path d="m150 369 8 7-8 8-8-8z" fill="url(#silver)"/>
+</svg>

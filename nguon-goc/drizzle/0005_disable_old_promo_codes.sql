@@ -1,0 +1,1 @@
+ALTER TABLE promo_codes ADD COLUMN active INTEGER NOT NULL DEFAULT 0 CHECK (active IN (0, 1));

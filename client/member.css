@@ -1,0 +1,178 @@
+.cam-entry {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: #101827;
+  padding: clamp(14px, 5vw, 84px);
+}
+.cam-identity {
+  background: var(--paper);
+  width: min(936px, 100%);
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 22px 70px #050c1960;
+}
+.cam-identity aside {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 32px;
+  min-height: 560px;
+  color: white;
+  background:
+    linear-gradient(#0c1326ab, transparent 33%, transparent 52%, #0c1326eb 94%),
+    url("/fan/room.webp") 30% center/cover;
+}
+.cam-identity .brand {
+  color: white;
+  font-size: 2.6rem;
+  align-self: flex-start;
+}
+.cam-identity aside b {
+  font:
+    700 0.84rem InterLocal,
+    sans-serif;
+  letter-spacing: 2px;
+  color: #ffd7b6;
+}
+.cam-identity aside h2 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  margin: 10px 0 0;
+}
+.cam-auth {
+  padding: clamp(24px, 4vw, 50px);
+  align-self: center;
+  min-width: 0;
+}
+.cam-auth > svg {
+  color: var(--link);
+}
+.cam-auth h1 {
+  margin: 12px 0 8px;
+  letter-spacing: -0.05em;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  line-height: 1.2;
+}
+.cam-auth > p,
+.cam-auth .cam-choice {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+.cam-auth form {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+.cam-auth label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.cam-auth input:not([type="checkbox"]) {
+  padding: 13px 14px;
+  border: 1px solid #b4c0cd;
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 1rem;
+  width: 100%;
+  font-weight: 400;
+  min-width: 0;
+}
+.cam-auth input:focus-visible {
+  outline: 3px solid #ff643f60;
+  border-color: var(--coral);
+}
+.cam-auth .cam-choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 400;
+}
+.cam-choice input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 2px 0;
+  accent-color: var(--navy);
+}
+.cam-auth .btn {
+  min-height: 48px;
+}
+.cam-pw {
+  position: relative;
+}
+.cam-pw input[name="password"] {
+  padding-right: 46px;
+}
+.cam-pw button {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  top: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 13px;
+  background: none;
+  border: 0;
+}
+.cam-more {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.cam-more button {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--link);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: left;
+}
+.cam-auth > a {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.cam-warn {
+  margin: 0;
+  color: var(--link);
+  font-size: 0.94rem;
+}
+@media (max-width: 720px) {
+  .cam-identity {
+    display: block;
+    max-width: 460px;
+  }
+  .cam-identity aside {
+    min-height: 148px;
+    background-position: 28% 44%;
+    padding: 18px 22px;
+  }
+  .cam-identity aside h2 {
+    display: none;
+  }
+  .cam-identity .brand {
+    font-size: 2rem;
+  }
+  .cam-auth h1 {
+    margin: 0 0 10px;
+  }
+  .cam-auth > svg {
+    display: none;
+  }
+  .cam-auth form {
+    margin-top: 18px;
+  }
+}

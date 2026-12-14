@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+ <defs>
+  <pattern id="wood" width="340" height="112" patternUnits="userSpaceOnUse">
+   <rect width="340" height="112" fill="#e7ae69"/>
+   <path d="M0 0H225V28H0ZM73 56H306V84H73Z" fill="#efc58d"/>
+   <path d="M180 28H340V56H180ZM0 84H105V112H0ZM295 84H340V112H295Z" fill="#d99c59"/>
+   <path d="M0 0H340M0 28H340M0 56H340M0 84H340M225 0V28M180 28V56M73 56V84M306 56V84M105 84V112M295 84V112" stroke="#945e30" stroke-opacity=".45" stroke-width="1.6"/>
+   <path d="M0 5Q105 14 218 5M61 22L209 20M186 34Q230 42 337 34M0 77Q85 73 161 77M110 91Q198 111 275 95M92 65Q208 78 300 64" stroke="#fff" stroke-opacity=".2" fill="none" stroke-width="2"/>
+  </pattern>
+  <radialGradient id="light" cy=".46" r=".78"><stop stop-color="#fffde9" stop-opacity=".4"/><stop offset=".8" stop-color="#a44311" stop-opacity=".15"/><stop offset="1" stop-color="#580e03" stop-opacity=".38"/></radialGradient>
+  <linearGradient id="key" x2="1" y2=".7"><stop stop-color="#1d4261"/><stop offset="1" stop-color="#0a223d"/></linearGradient>
+  <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0L12 12M12 0L0 12" stroke="#fffdff" stroke-width="1.4"/></pattern>
+ </defs>
+ <rect width="1000" height="1000" fill="url(#wood)"/><rect width="1000" height="1000" fill="url(#light)"/>
+ <rect width="962" height="998" x="19" y="19" fill="none" stroke="#11243b" stroke-width="42"/>
+ <g fill="none" stroke="#fff5df" stroke-width="5">
+ <path d="M40 984V42H960V984"/>
+ <path d="M96 42V303A440 440 0 0 0 904 303V42"/>
+ <path d="M354 42H646V395H354Z" fill="url(#key)"/>
+ <path d="M389 42V395M611 42V395M389 395A111 111 0 0 0 611 395"/>
+ <path d="M389 395A111 111 0 0 1 611 395" stroke-dasharray="17 14"/>
+ <path d="M426 117V142A74 74 0 0 0 574 142V117"/>
+ <path d="M338 193H354M338 262H354M338 316H354M338 370H354M662 193H646M662 262H646M662 316H646M662 370H646"/>
+ <path d="M432 113H568" stroke="#000b19" stroke-width="15"/>
+ <path d="M432 113H568" stroke-width="8"/><path d="M500 117V127" stroke="#ff5714" stroke-width="10"/>
+ <circle cx="500" cy="139" r="17" fill="url(#mesh)" stroke="#ff6825" stroke-width="5"/>
+ <path d="M40 935H960M391 935A109 109 0 0 1 609 935"/>
+ <circle cx="500" cy="935" r="48"/>
+ </g>
+ <path d="M0 952H1000V1000H0Z" fill="#10203a"/>
+ <path d="M12 48V915M988 48V915" stroke="#ff8e36" stroke-width="6" stroke-dasharray="132 15 12 8"/>
+ <g font-family="Arial, sans-serif" font-weight="900" font-style="italic" letter-spacing="6" fill="#fff"><text x="46" y="986" font-size="30">NBA</text><text x="953" text-anchor="end" y="986" font-size="29" fill="#ffab62">2026 / 27</text></g>
+</svg>

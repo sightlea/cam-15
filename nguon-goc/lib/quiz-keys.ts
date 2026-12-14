@@ -1,0 +1,21 @@
+// Imported by the authenticated answer handler only.
+export const answers: Record<string, number> = {
+  "arsenal-1": 1,
+  "arsenal-2": 2,
+  "arsenal-3": 0,
+  "man-city-1": 0,
+  "man-city-2": 1,
+  "man-city-3": 2,
+  "liverpool-1": 1,
+  "liverpool-2": 0,
+  "liverpool-3": 2,
+  "chelsea-1": 2,
+  "chelsea-2": 0,
+  "chelsea-3": 1,
+  "man-utd-1": 0,
+  "man-utd-2": 2,
+  "man-utd-3": 1,
+  "tottenham-1": 1,
+  "tottenham-2": 2,
+  "tottenham-3": 0,
+};

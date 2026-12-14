@@ -1,0 +1,413 @@
+.fan-portrait {
+  --d: 86px;
+  --trim: conic-gradient(var(--tone), #ffbda2, var(--tone));
+  display: inline-block;
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  flex: 0 0 var(--d);
+  border-radius: 50%;
+  background: var(--trim);
+  color: #172136;
+  isolation: isolate;
+  vertical-align: middle;
+  text-align: center;
+  box-shadow:
+    0 2px 7px #16224028,
+    inset 0 0 0 1px #ffffff70;
+}
+.fan-portrait.stars {
+  --trim: conic-gradient(
+    from 20deg,
+    #3e39d8,
+    #affffd 10%,
+    #4276fa 16%,
+    #17137e 22%,
+    #caeaff 29%,
+    #6154eb 40%,
+    #07075a 52%,
+    #26c5ff 62%,
+    #dbfeff 69%,
+    #4241b1 77%,
+    #8cccfb 90%,
+    #3e39d8
+  );
+  --plate: #141b71;
+  --spark: #b1fcff;
+}
+.fan-portrait.lion {
+  --trim: conic-gradient(
+    from 40deg,
+    #ffe8a5,
+    #ee9c39 10%,
+    #6a196f 17%,
+    #fa80bc 23%,
+    #3f0c59 33%,
+    #ffd882 39%,
+    #fff5b0 47%,
+    #b8763c 53%,
+    #850e75 65%,
+    #4b186b 74%,
+    #ee6696 88%,
+    #ffe8a5
+  );
+  --plate: #451249;
+  --spark: #ffe6a2;
+}
+.fan-portrait.demo {
+  --d: 154px;
+}
+.fan-portrait.mini {
+  --d: 59px;
+}
+.fan-portrait.tiny {
+  --d: 34px;
+  margin: 1px 1px 4px 0;
+}
+.photo-round,
+.frame-no,
+.frame-club,
+.frame-jewel,
+.frame-season {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+.photo-round {
+  inset: 7%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(130deg, #ffefe1, #ffae88);
+  box-shadow: 0 0 0 1.4px #effcff;
+  line-height: 1;
+  font-weight: 700;
+  font-size: calc(var(--d) * 0.39);
+}
+.plain .photo-round {
+  inset: 5%;
+}
+.fan-portrait:not(.plain):before {
+  content: "";
+  position: absolute;
+  inset: 2.6%;
+  border-radius: 50%;
+  border: 1px dashed var(--spark);
+  opacity: 0.85;
+}
+.photo-round img,
+.photo-round canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-round canvas {
+  cursor: grab;
+  touch-action: none;
+}
+.photo-round canvas:active {
+  cursor: grabbing;
+}
+.frame-no,
+.frame-club,
+.frame-jewel,
+.frame-season {
+  box-shadow: 0 1px 4px #040a3466;
+  background: var(--plate);
+  color: var(--spark);
+  border: calc(var(--d) * 0.017) solid var(--spark);
+  line-height: 1;
+  font-weight: 700;
+}
+.frame-no {
+  width: 32%;
+  height: 32%;
+  left: 0;
+  top: 0;
+  border-radius: 32% 25% 45% 25%;
+  transform: rotate(-22deg);
+  font-family: Field, sans-serif;
+  font-size: calc(var(--d) * 0.207);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+.lion .frame-no {
+  border-radius: 14% 14% 48% 48%;
+}
+.frame-club {
+  background: #fff;
+  border-radius: 50%;
+  width: 33%;
+  height: 33%;
+  bottom: -10%;
+  left: 33.5%;
+  padding: 2.25%;
+  box-shadow:
+    0 0 0 1px var(--plate),
+    0 2px 4px #06163044;
+}
+.fan-portrait .frame-club .clubbadge {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  display: block;
+  aspect-ratio: 1;
+}
+.frame-jewel {
+  width: 20%;
+  height: 20%;
+  right: 3%;
+  top: 5%;
+  border-radius: 50%;
+}
+.frame-jewel svg {
+  width: 72%;
+  height: 72%;
+  fill: currentColor;
+}
+.frame-season {
+  font-size: calc(var(--d) * 0.065);
+  right: -1%;
+  bottom: 9%;
+  border-radius: 12px;
+  transform: rotate(-35deg);
+  padding: 1% 2.5%;
+  font-family: Field, sans-serif;
+  border-width: 1px;
+}
+.tiny .frame-jewel,
+.tiny .frame-season,
+.mini .frame-season {
+  display: none;
+}
+.tiny .frame-club {
+  width: 42%;
+  height: 42%;
+  left: 29%;
+  bottom: -13%;
+}
+.tiny .frame-no {
+  width: 40%;
+  height: 40%;
+  font-size: 9px;
+  top: -4%;
+  left: -5%;
+}
+.profile-photo {
+  padding: 3px 6px 11px;
+  position: relative;
+  background: transparent;
+}
+.profile-photo > span:last-child {
+  position: absolute;
+  bottom: 4px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.portrait-top,
+.portrait-label,
+.plain-frames,
+.crop-zoom,
+.photo-save,
+.plain-frames button,
+.clear-photo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.portrait-top {
+  background: var(--soft);
+  padding: 18px 24px 28px;
+  border-radius: 16px;
+  gap: 32px;
+}
+.photo-options {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  min-width: 0;
+}
+.photo-options p,
+.photo-options small {
+  font-size: 0.78rem;
+}
+.photo-options p[role="alert"] {
+  color: var(--link);
+}
+.photo-options .clear-photo {
+  font-size: 0.82rem;
+  gap: 4px;
+}
+.crop-zoom {
+  width: 100%;
+  max-width: 255px;
+  margin: 0;
+}
+.crop-zoom input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--coral);
+  padding: 0;
+  height: 26px;
+}
+.portrait-label,
+.photo-save {
+  justify-content: space-between;
+  margin: 20px 0 12px;
+}
+.plain-frames {
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.plain-frames button,
+.frame-set button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+.frame-set {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 9px;
+  margin-top: 14px;
+}
+.frame-set > b {
+  font-size: 0.84rem;
+}
+.frame-set > div {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+}
+.frame-set button {
+  border-radius: 13px;
+  position: relative;
+  padding: 12px 3px 7px;
+  display: grid;
+  place-items: center;
+}
+.frame-set button strong {
+  margin-top: 12px;
+  font-size: 0.81rem;
+}
+.frame-set button small {
+  font-size: 0.7rem;
+}
+.choice-tick {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  color: var(--link);
+}
+.plain-frames button[aria-pressed="true"],
+.frame-set button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--coral);
+  border-color: var(--coral);
+  background: var(--accent);
+}
+.photo-save {
+  background: var(--paper);
+  position: sticky;
+  z-index: 2;
+  bottom: -22px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 17px;
+  margin-bottom: -17px;
+}
+@media (max-width: 650px) {
+  .profile-photo .fan-portrait {
+    --d: 71px;
+  }
+  .profilehead > div {
+    min-width: 50%;
+  }
+  .portrait-top {
+    gap: 15px;
+    padding: 18px 10px 20px;
+  }
+  .fan-portrait.demo {
+    --d: clamp(92px, 29vw, 125px);
+  }
+  .photo-options {
+    gap: 7px;
+  }
+  .photo-options .btn {
+    font-size: 0.77rem;
+    padding: 9px 10px;
+  }
+  .photo-options p,
+  .photo-options small {
+    font-size: 0.72rem;
+  }
+  .frame-set > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .photo-save {
+    bottom: -16px;
+    padding: 10px 0 14px;
+  }
+}
+.edit-photo-label {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.83rem;
+}
+.profile-deck {
+  width: fit-content;
+}
+.public-head {
+  padding-block: 23px;
+}
+.public-head > div {
+  margin-right: auto;
+}
+.wallet a,
+.bun-help,
+.balance-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wallet {
+  padding: 5px 8px 5px 12px;
+}
+.bun-help {
+  padding: 4px 3px;
+  border: 0;
+  background: none;
+  color: var(--link);
+  border-radius: 50%;
+  justify-content: center;
+}
+.bun-help:hover {
+  box-shadow: 0 0 0 1px currentColor;
+}
+.bun-info {
+  font-size: 0.9rem;
+}
+.bun-info h3 {
+  margin-top: 16px;
+}
+.bun-info ul {
+  padding-left: 18px;
+}
+.bun-info li + li {
+  margin-top: 8px;
+}
+.pack-dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 3px #ff66351a;
+}
