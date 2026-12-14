@@ -5,7 +5,7 @@ import { vietnamDay } from "./rules";
 // before pack credits. Voided fixtures returned their slot for that day.
 const once = "NOT EXISTS (SELECT 1 FROM cam_release WHERE id='cam-free-picks')";
 export const packCase =
-  "CASE league WHEN 'epl' THEN 'epl-2627' WHEN 'c1' THEN 'ucl-2627' WHEN 'nba' THEN 'nba-2627' END";
+  "CASE league WHEN 'epl' THEN 'epl-2627' WHEN 'c1' THEN 'ucl-2627' WHEN 'laliga' THEN 'laliga-2627' WHEN 'nba' THEN 'nba-2627' END";
 
 export async function retireTickets(db: DB, now: number) {
   const day = vietnamDay(now);
