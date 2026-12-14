@@ -12,7 +12,7 @@ export function albumRewards(series: CollectionKey) {
     buns:
       series === "nba-2627"
         ? Math.ceil(size / 10) * 100
-        : series === "epl-2627"
+        : series === "epl-2627" || series === "laliga-2627"
           ? 3000
           : series === "ucl-2627"
             ? 1000
