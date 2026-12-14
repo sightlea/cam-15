@@ -47,7 +47,7 @@ export const boxDetails = [
   "Huy hiệu, đồ sàn và đèn LED",
   "Kỷ vật trên kệ",
   "Sân vận động và thảm đội bóng",
-  "Cờ của 4 mùa thẻ",
+  "Cờ của 5 mùa thẻ",
   "Trang phục và đồ trang trí",
 ];
 export const boxColors = [
@@ -155,6 +155,7 @@ export const flags = [
   "C1 2026/27",
   "EPL 2026/27",
   "NBA 2026/27",
+  "La Liga 2026/27",
 ];
 const arrays: Partial<Record<Kind, string[]>> = {
   face: faceNames,
