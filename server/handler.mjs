@@ -96,7 +96,7 @@ export async function handle(req) {
     return await dispatch(req, ctx);
   } catch (error) {
     // Never log headers, player records, codes or environment values.
-    console.error("Cam: request not committed.", error?.name ?? "Error");
+    console.error("Cam: request not committed.", error?.name, error?.message);
     return reply(
       {
         message:
