@@ -82,7 +82,7 @@ export async function auth(db, req, body, reply) {
     .get(login);
   const salt = action === "login" && account ? account.salt : token();
   const digest = await derive(password, salt, 64, {
-    N: 32768,
+    N: 16384,
     r: 8,
     p: 1,
     maxmem: 64 * 1024 * 1024,
