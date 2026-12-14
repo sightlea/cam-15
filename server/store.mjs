@@ -26,7 +26,6 @@ export function blobStore(prefix, sdk = { get, put }) {
           contentType: "application/octet-stream",
           addRandomSuffix: false,
           allowOverwrite: !rule.onlyIfNew,
-          ...(rule.onlyIfMatch ? { ifMatch: rule.onlyIfMatch } : {}),
         });
         return { modified: true, etag: r.etag };
       } catch (e) {
