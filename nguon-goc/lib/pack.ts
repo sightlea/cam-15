@@ -1,7 +1,7 @@
 import { collections, type Card, type CollectionKey } from "./catalog";
 export const release = {
-  version: "1.5",
-  day: "13/12/2026",
+  version: "1.6",
+  day: "15/12/2026",
 } as const;
 // The launch gift remains one per account across subsequent releases.
 export const welcome = {
@@ -17,6 +17,10 @@ export const premierGift = {
 export const nbaGift = {
   series: "nba-2627",
   code: "nba-2627-welcome",
+} as const;
+export const laligaGift = {
+  series: "laliga-2627",
+  code: "laliga-2627-welcome",
 } as const;
 export type Pack = {
   code: string;
@@ -68,6 +72,14 @@ const headliners = new Set([
   "Rodri",
   "Florian Wirtz",
   "Virgil van Dijk",
+  "Pedri",
+  "Raphinha",
+  "Julián Álvarez",
+  "Antony",
+  "Isco",
+  "Nico Williams",
+  "Antoine Griezmann",
+  "Dani Olmo",
 ]);
 export function cardWeight(c: Card) {
   if (c.edition === "Club Heroes") return 1;
