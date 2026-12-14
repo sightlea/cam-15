@@ -1,4 +1,5 @@
 import { uclTeams, type PlayerStats } from "./ucl-2026";
+import { laligaCards, laligaTeams } from "./laliga-2026";
 
 import {
   nbaCards,
@@ -8,7 +9,12 @@ import {
 } from "./nba-2026";
 import { premierCards, premierTeams } from "./epl-2026";
 
-export type CollectionKey = "epl-2324" | "ucl-2627" | "epl-2627" | "nba-2627";
+export type CollectionKey =
+  | "epl-2324"
+  | "ucl-2627"
+  | "epl-2627"
+  | "laliga-2627"
+  | "nba-2627";
 export type Position = "GK" | "DF" | "MF" | "FW" | HoopsPosition;
 
 export interface Club {
@@ -207,7 +213,7 @@ export const eplCards: Card[] = [
         position: "MF",
         number: 41,
         country: "Anh",
-        fact: "Khi trận đấu trên sân Luton bước sang phút bù giờ thứ bảy, Rice đánh đầu ấn định chiến thắng 4–3 cho Arsenal.",
+        fact: "Khi trận đấu trên sân Luton bước sang phút bù giờ thứ thứ bảy, Rice đánh đầu ấn định chiến thắng 4–3 cho Arsenal.",
         source: "https://www.premierleague.com/en/news/3808753",
       },
     ],
@@ -555,13 +561,24 @@ export const uclCards: Card[] = uclTeams.flatMap((team) =>
     rarity: "Base",
   })),
 );
-export const cards = [...eplCards, ...uclCards, ...premierCards, ...nbaCards];
+export const cards = [
+  ...eplCards,
+  ...uclCards,
+  ...premierCards,
+  ...laligaCards,
+  ...nbaCards,
+];
 const knownClubs = new Map(eplClubs.map((club) => [club.id, club]));
 export const uclClubs: Club[] = uclTeams.map(
   ({ id, name, short, color, secondary }) =>
     knownClubs.get(id) ?? { id, name, short, color, secondary, story: "" },
 );
-for (const team of [...uclClubs, ...premierTeams, ...nbaTeams]) {
+for (const team of [
+  ...uclClubs,
+  ...premierTeams,
+  ...laligaTeams,
+  ...nbaTeams,
+]) {
   if (!knownClubs.has(team.id)) knownClubs.set(team.id, team);
 }
 export const clubs = Array.from(knownClubs.values());
@@ -581,6 +598,14 @@ export const collections = {
     season: "2026/27",
     cards: premierCards,
     clubs: premierTeams.map((team) => knownClubs.get(team.id)!),
+  },
+  "laliga-2627": {
+    id: "laliga-2627",
+    league: "La Liga",
+    short: "LALIGA",
+    season: "2026/27",
+    cards: laligaCards,
+    clubs: laligaTeams.map((team) => knownClubs.get(team.id)!),
   },
   "ucl-2627": {
     id: "ucl-2627",
