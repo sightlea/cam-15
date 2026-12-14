@@ -1,0 +1,360 @@
+/* ==========================================================================
+   CẢM. v1.6 — LA LIGA 2026/27 THEME & CARD SYSTEM
+   Đường dẫn: nguon-goc/app/laliga.css
+   ========================================================================== */
+
+:root {
+  --ll-crimson: #ff4b44;
+  --ll-crimson-deep: #b81d24;
+  --ll-crimson-dark: #2a0a0e;
+  --ll-gold: #f5b942;
+  --ll-gold-bright: #ffe082;
+  --ll-obsidian: #11131a;
+  --ll-surface: #191c26;
+  --ll-ivory: #faf7f2;
+  --ll-border: rgba(255, 75, 68, 0.32);
+  --ll-glow: rgba(255, 75, 68, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   1. Tab giải đấu & Huy hiệu nhận diện (Album / Shop / Đấu giá / Đội hình)
+   -------------------------------------------------------------------------- */
+.ll-league-tab {
+  border: 1px solid var(--ll-border);
+  background: linear-gradient(135deg, rgba(255, 75, 68, 0.14), rgba(17, 19, 26, 0.9));
+  color: var(--ll-ivory);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ll-league-tab:hover,
+.ll-league-tab.is-active {
+  border-color: var(--ll-crimson);
+  background: linear-gradient(135deg, #ff4b44 0%, #b81d24 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 20px var(--ll-glow);
+}
+
+.ll-league-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ff4b44, #d92b2b);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(255, 75, 68, 0.35);
+}
+
+.ll-club-chip {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--ll-surface);
+  color: var(--ll-ivory);
+  transition: all 0.16s ease;
+}
+
+.ll-club-chip:hover,
+.ll-club-chip.is-selected {
+  border-color: var(--ll-gold);
+  background: linear-gradient(135deg, rgba(255, 75, 68, 0.25), rgba(245, 185, 66, 0.18));
+  color: var(--ll-gold-bright);
+}
+
+/* --------------------------------------------------------------------------
+   2. Bìa sổ sưu tập La Liga 2026/27 (Album Cover)
+   -------------------------------------------------------------------------- */
+.ll-album-cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1.5px solid rgba(245, 185, 66, 0.48);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 75, 68, 0.38) 0%, transparent 48%),
+    radial-gradient(circle at 18% 88%, rgba(245, 185, 66, 0.22) 0%, transparent 52%),
+    linear-gradient(155deg, #24090d 0%, #141620 55%, #0d0e14 100%);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ll-album-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -32deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+  pointer-events: none;
+}
+
+.ll-album-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  background: linear-gradient(180deg, #ff4b44 0%, #f5b942 50%, #b81d24 100%);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.45);
+}
+
+.ll-album-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #ffffff 0%, #ffe082 65%, #ff7b75 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ll-album-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.ll-album-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff4b44 0%, #f5b942 100%);
+  transition: width 0.35s ease;
+}
+
+/* --------------------------------------------------------------------------
+   3. Vỏ gói thẻ La Liga 2026/27 (Pack Wrapper)
+   -------------------------------------------------------------------------- */
+.ll-pack {
+  position: relative;
+  aspect-ratio: 3 / 4.4;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 75, 68, 0.55);
+  background: linear-gradient(160deg, #ff4b44 0%, #9e141b 48%, #151722 100%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(255, 75, 68, 0.25);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.ll-pack:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.62),
+    0 0 32px rgba(255, 75, 68, 0.45);
+}
+
+.ll-pack--gold {
+  border-color: rgba(245, 185, 66, 0.75);
+  background: linear-gradient(160deg, #f5b942 0%, #c93b2b 50%, #161822 100%);
+}
+
+.ll-pack--clasico {
+  border-color: rgba(255, 224, 130, 0.85);
+  background: linear-gradient(145deg, #1b2845 0%, #ff4b44 50%, #4a1525 100%);
+}
+
+.ll-pack-foil {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(255, 224, 130, 0.22) 52%,
+    transparent 65%
+  );
+  transform: translateX(-35%) rotate(12deg);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.ll-pack:hover .ll-pack-foil {
+  transform: translateX(35%) rotate(12deg);
+}
+
+.ll-pack-crimp-top,
+.ll-pack-crimp-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.32) 0px,
+    rgba(0, 0, 0, 0.32) 3px,
+    rgba(255, 255, 255, 0.14) 3px,
+    rgba(255, 255, 255, 0.14) 6px
+  );
+  z-index: 2;
+}
+
+.ll-pack-crimp-top {
+  top: 0;
+}
+
+.ll-pack-crimp-bottom {
+  bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Khung thẻ cầu thủ La Liga 2026/27 (Player Cards & Rarities)
+   -------------------------------------------------------------------------- */
+.ll-card {
+  position: relative;
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 14px;
+  overflow: hidden;
+  user-select: none;
+  background: linear-gradient(165deg, #1f2330 0%, #12141c 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ll-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Thường (Base) */
+.ll-card--base {
+  border-color: rgba(255, 75, 68, 0.45);
+  background: linear-gradient(165deg, #29161b 0%, #151822 60%, #0f1118 100%);
+}
+
+/* Ngôi sao (Star / Rare) */
+.ll-card--star {
+  border-color: rgba(245, 185, 66, 0.72);
+  background: linear-gradient(155deg, #3b2612 0%, #24131a 52%, #11131b 100%);
+  box-shadow: 0 10px 26px rgba(245, 185, 66, 0.2);
+}
+
+/* Đội hình tiêu biểu / El Clasico (Special) */
+.ll-card--special {
+  border-color: #ff4b44;
+  background: linear-gradient(145deg, #4f1119 0%, #1f172e 55%, #10121a 100%);
+  box-shadow: 0 12px 30px rgba(255, 75, 68, 0.32);
+}
+
+/* Huyền thoại / Icon La Liga */
+.ll-card--icon {
+  border: 1.5px solid #ffe082;
+  background: linear-gradient(145deg, #523b14 0%, #2b1815 50%, #141218 100%);
+  box-shadow:
+    0 14px 34px rgba(245, 185, 66, 0.34),
+    inset 0 0 18px rgba(255, 224, 130, 0.22);
+}
+
+.ll-card-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10px 10px 0;
+}
+
+.ll-card-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: rgba(12, 14, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ll-card-ovr {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--ll-gold-bright);
+}
+
+.ll-card-pos {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ff8a84;
+}
+
+.ll-card-club-crest {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+.ll-card-photo-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 58%;
+  margin-top: -4px;
+}
+
+.ll-card-photo {
+  max-height: 100%;
+  max-width: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+}
+
+.ll-card-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 8px 10px 9px;
+  background: linear-gradient(180deg, rgba(13, 15, 22, 0.2) 0%, rgba(13, 15, 22, 0.96) 38%);
+  border-top: 1px solid rgba(255, 75, 68, 0.28);
+  text-align: center;
+}
+
+.ll-card-name {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ll-card-club-name {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(250, 247, 242, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hiệu ứng ánh kim cho thẻ Star / Special / Icon */
+.ll-card--star::after,
+.ll-card--special::after,
+.ll-card--icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(245, 185, 66, 0.16) 52%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
