@@ -1,12 +1,13 @@
 import { ensureCases } from "./fan-server";
 import { retireTickets, issueMatchRewards } from "./free-picks";
-import { premierGift, nbaGift } from "./pack";
+import { premierGift, nbaGift, laligaGift } from "./pack";
 
 export type DB = D1DatabaseSession;
 let ready = false;
 const giftRows = JSON.stringify([
   ...premierGift.codes.map((code) => [code, premierGift.series]),
   [nbaGift.code, nbaGift.series],
+  [laligaGift.code, laligaGift.series],
 ]);
 // A single statement covers dormant accounts at launch and the same keys
 // cover new members on sign-in. Opening a pack keeps its (player, code) key.
