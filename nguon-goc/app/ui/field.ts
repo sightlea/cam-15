@@ -163,14 +163,18 @@ async function picture(src: string) {
   return image;
 }
 
+const isShield = (c: Card) =>
+  c.collection === "epl-2627" || c.collection === "laliga-2627";
+
 // Render a full shield in the exported lineup, including the transparent head
 // above the frame. The canvas uses the same 300 x 400 grid as the album.
-async function premierTile(c: Card) {
+async function shieldTile(c: Card) {
+  const isLaLiga = c.collection === "laliga-2627";
   const [shield, player, flag, logo, crest] = await Promise.all([
-    picture("/art/premier-base.svg"),
+    picture(isLaLiga ? "/art/laliga-base.svg" : "/art/premier-base.svg"),
     picture(artFor(c)),
     picture("/art/flags/" + c.flag + ".png"),
-    picture("/art/premier-mark.svg"),
+    picture(isLaLiga ? "/art/laliga-mark.svg" : "/art/premier-mark.svg"),
     picture("/crests/" + localCrests[clubOf(c.club).name] + ".webp"),
   ]);
   const cv = document.createElement("canvas");
@@ -201,7 +205,7 @@ async function premierTile(c: Card) {
   g.fillText(String(c.number), 58, 95);
   g.fillText(c.short.toUpperCase(), 150, 285, premierNameWidth(c.short));
   g.font = "700 16px Field, sans-serif";
-  g.fillStyle = "#93ffdb";
+  g.fillStyle = isLaLiga ? "#ffd59e" : "#93ffdb";
   g.fillText(c.position, 58, 115);
   g.fillText("26/27", 150, 360);
   const ratio = Math.min(48 / flag.naturalWidth, 34 / flag.naturalHeight);
@@ -232,7 +236,7 @@ export async function renderTeamImage(
   const pictures = await Promise.all(
     team.map(async (c) => {
       if (!c) return null;
-      if (c.collection === "epl-2627") return premierTile(c);
+      if (isShield(c)) return shieldTile(c);
       return picture(artFor(c));
     }),
   );
@@ -276,7 +280,7 @@ export async function renderTeamImage(
       g.shadowOffsetY = 8;
       g.shadowBlur = 14;
       g.shadowColor = "#04211680";
-      if (c.collection === "epl-2627") {
+      if (isShield(c)) {
         g.drawImage(img, -77, -135, 154, 205);
         g.shadowColor = "transparent";
       } else {
