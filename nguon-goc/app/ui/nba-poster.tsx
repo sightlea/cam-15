@@ -31,7 +31,6 @@ export function Ball({ size = 24 }: { size?: number }) {
     </svg>
   );
 }
-
 export function NbaPoster({ compact = false }: { compact?: boolean }) {
   const ctx = useCam(),
     Title = compact ? "strong" : "h1";
@@ -103,7 +102,6 @@ export function NbaPoster({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
-
 export function SeasonBillboard() {
   const [featured, setFeatured] = useState<"laliga" | "nba" | "epl">("laliga");
   return (
