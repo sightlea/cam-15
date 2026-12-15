@@ -48,9 +48,11 @@ export function Portrait({
         ? "stars"
         : card?.collection === "epl-2627"
           ? "pl-mint"
-          : card
-            ? "lion"
-            : "plain",
+          : card?.collection === "laliga-2627"
+            ? "laliga-gold"
+            : card
+              ? "lion"
+              : "plain",
     gear = goods.find((g) => g.id === frame);
   const badge = card ? card.name + " · " + cardLabel(card) : gear?.name;
   const [failed, fail] = useState("");
