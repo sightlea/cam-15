@@ -3,6 +3,8 @@ import { useRef, useState } from "react";
 import { NbaPoster, Ball } from "./nba-poster";
 import { nbaCards, nbaSeries } from "../../lib/nba-2026";
 import { PremierPoster } from "./premier-poster";
+import { LaLigaPoster } from "./laliga-poster";
+import { laligaCards } from "../../lib/laliga-2026";
 import {
   ArrowRight,
   Backpack,
@@ -62,6 +64,7 @@ export function Foil({ season }: { season: CollectionKey }) {
 export function PackLink() {
   const { account, loading } = useCam(),
     waiting = account?.packs.filter((p) => p.opened === null) ?? [],
+    laligaCount = waiting.filter((p) => p.series === "laliga-2627").length,
     nbaCount = waiting.filter((p) => p.series === nbaSeries).length,
     eplCount = waiting.filter((p) => p.series === premierGift.series).length;
   if (loading || (account && !waiting.length)) return null;
@@ -69,18 +72,25 @@ export function PackLink() {
     <LinkTo p="bag" className="pack-link">
       <Foil
         season={
-          !account || nbaCount
-            ? nbaSeries
-            : eplCount
-              ? premierGift.series
-              : waiting[0].series
+          !account || laligaCount
+            ? "laliga-2627"
+            : nbaCount
+              ? nbaSeries
+              : eplCount
+                ? premierGift.series
+                : waiting[0].series
         }
       />
       <span>
         {!account ? (
           <>
-            <b>Tặng 1 pack NBA 2026/27</b>
+            <b>Tặng pack mùa 2026/27</b>
             <small>Đăng nhập để nhận quà trong Túi đồ</small>
+          </>
+        ) : laligaCount ? (
+          <>
+            <b>{laligaCount} pack La Liga 2026/27 chưa mở</b>
+            <small>Vào Túi đồ để mở quà La Liga</small>
           </>
         ) : nbaCount ? (
           <>
@@ -403,6 +413,8 @@ export function PackShelf() {
                   >
                     <Check size={15} /> Xem quà đã nhận
                   </button>
+                ) : !account && b.id === "laliga-2627" ? (
+                  <Login text="Đăng nhập nhận pack" />
                 ) : !account && b.id === nbaSeries ? (
                   <Login text="Đăng nhập nhận pack" />
                 ) : !account && b.id === premierGift.series ? (
@@ -422,7 +434,7 @@ export function PackShelf() {
         })}
       </div>
       <p className="note">
-        Mỗi tài khoản nhận một lần 1 pack NBA 2026/27,{" "}
+        Mỗi tài khoản nhận quà chào sân gồm pack La Liga 2026/27, NBA 2026/27,{" "}
         {premierGift.codes.length} pack EPL 2026/27 và 1 pack C1 2026/27. Số bản
         trùng hiện ở góc thẻ trong sổ. Dự đoán đúng mỗi trận có nhãn Pack trong{" "}
         <LinkTo p="matches" className="textlink">
@@ -545,6 +557,38 @@ function UpdateNotes() {
   );
 }
 
+function LaLigaUpdate() {
+  return (
+    <>
+      <LaLigaPoster compact />
+      <ul className="release-notes">
+        <li>
+          <Gift />
+          <span>
+            <b>Quà chào sân La Liga 2026/27</b>Mỗi tài khoản nhận pack miễn phí
+            trong Túi đồ. Mở pack để thêm thẻ vào album.
+          </span>
+        </li>
+        <li>
+          <Layers />
+          <span>
+            <b>{laligaCards.length} thẻ Base mới · 20 CLB</b>Mỗi CLB Tây Ban
+            Nha có 15 cầu thủ. Cứ 3 ngày điểm danh tích lũy, bạn được chọn thêm
+            1 thẻ Base.
+          </span>
+        </li>
+        <li>
+          <Shirt />
+          <span>
+            <b>Khung thẻ &amp; đại diện mới</b>Chạm vào thẻ để xem chân dung, số
+            áo và thống kê sau vòng 16. Dùng thẻ đã có làm khung đại diện.
+          </span>
+        </li>
+      </ul>
+    </>
+  );
+}
+
 function PremierUpdate() {
   return (
     <>
@@ -621,8 +665,9 @@ function FanAnnouncement() {
         756 mẫu, 5 cấp độ và quầy đấu giá vật phẩm.
       </p>
       <p>
-        <b>Cảm. bóng</b> · Đoán đúng ở bất kỳ giải nào để nhận 1 rương. EPL, C1
-        và NBA còn tặng thêm pack cầu thủ. Cửa hàng chỉ còn hai quầy đấu giá.
+        <b>Cảm. bóng</b> · Đoán đúng ở bất kỳ giải nào để nhận 1 rương. EPL, La
+        Liga, C1 và NBA còn tặng thêm pack cầu thủ. Cửa hàng chỉ còn hai quầy đấu
+        giá.
       </p>
     </div>
   );
@@ -660,8 +705,27 @@ export function Updates() {
       <h1>Lịch sử cập nhật</h1>
       <article className="panel">
         <div className="pack-heading">
-          <h2>Phiên bản {release.version}</h2>
-          <small>{release.day}</small>
+          <h2>Phiên bản 1.6</h2>
+          <small>15/12/2026</small>
+        </div>
+        <LaLigaUpdate />
+        <div className="release-foot">
+          <LinkTo
+            p="album"
+            args={{ bo: "laliga-2627" }}
+            className="btn primary"
+          >
+            Mở sổ La Liga 2026/27
+          </LinkTo>
+          <LinkTo p="bag" className="textlink">
+            Túi đồ
+          </LinkTo>
+        </div>
+      </article>
+      <article className="panel">
+        <div className="pack-heading">
+          <h2>Phiên bản 1.5</h2>
+          <small>14/12/2026</small>
         </div>
         <FanAnnouncement />
         <div className="fr-action">
