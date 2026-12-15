@@ -314,12 +314,20 @@ export function CardShop({ decor = false }: { decor?: boolean }) {
           return (
             <section key={series} className={"market-shelf market-" + index}>
               <header>
-                {index === 0 ? (
-                  <Crown size={23} />
-                ) : index === 1 ? (
+                {decor ? (
+                  index === 0 ? (
+                    <Crown size={23} />
+                  ) : index === 1 ? (
+                    <Star size={23} />
+                  ) : (
+                    <Ball size={24} />
+                  )
+                ) : series === "nba-2627" ? (
+                  <Ball size={24} />
+                ) : series === "ucl-2627" ? (
                   <Star size={23} />
                 ) : (
-                  <Ball size={24} />
+                  <Crown size={23} />
                 )}
                 <h3>
                   {decor ? (
