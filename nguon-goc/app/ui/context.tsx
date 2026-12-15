@@ -316,6 +316,54 @@ export function CardFace({
         )}
       </div>
     );
+  if (c.collection === "laliga-2627")
+    return (
+      <div className="cardface premier-face laliga-face">
+        <img
+          className="premier-player"
+          src={artFor(c)}
+          loading="lazy"
+          decoding="async"
+          alt={c.name + " trong màu áo " + club.name}
+        />
+        <span
+          className="premier-shirt"
+          aria-label={"Số áo " + c.number + " · " + positionNames[c.position]}
+        >
+          <b>{c.number}</b>
+          {c.position}
+        </span>
+        <svg className="premier-name" viewBox="0 0 300 400" aria-hidden="true">
+          <text
+            x="150"
+            y="285"
+            textAnchor="middle"
+            textLength={premierNameWidth(c.short)}
+            lengthAdjust="spacingAndGlyphs"
+          >
+            {c.short.toUpperCase()}
+          </text>
+        </svg>
+        <img
+          className="premier-flag"
+          loading="lazy"
+          src={"/art/flags/" + c.flag + ".png"}
+          alt={c.country}
+        />
+        <img
+          className="premier-mark"
+          src="/art/laliga-mark.svg"
+          alt="La Liga 2026/27"
+        />
+        <span className="premier-year">26/27</span>
+        <ClubBadge id={c.club} />
+        {showStatus && owned && (
+          <span className="ownmark own" title="Đã sở hữu">
+            <Check size={13} />
+          </span>
+        )}
+      </div>
+    );
   if (c.collection === "ucl-2627")
     return (
       <div className="cardface uclface" style={tone(club.color)}>
