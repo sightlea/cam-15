@@ -181,8 +181,8 @@ export function Matches() {
           </h3>
           <p>
             Tất cả các giải đều tặng 1 rương vật phẩm khi bạn dự đoán đúng. Trận
-            có nhãn Pack ở EPL, C1 và NBA tặng thêm 1 pack mùa 2026/27 của giải
-            đó. Quà tự vào Túi đồ khi có kết quả chính thức.
+            có nhãn Pack ở EPL, La Liga, C1 và NBA tặng thêm 1 pack mùa 2026/27
+            của giải đó. Quà tự vào Túi đồ khi có kết quả chính thức.
           </p>
         </div>
         {!a ? (
@@ -319,7 +319,12 @@ export function Matches() {
               soon = m.status === "scheduled" && m.kickoff > now,
               nba = m.league === "nba",
               packLabel = (
-                { epl: "EPL", c1: "C1", nba: "NBA" } as Record<string, string>
+                {
+                  epl: "EPL",
+                  laliga: "La Liga",
+                  c1: "C1",
+                  nba: "NBA",
+                } as Record<string, string>
               )[m.league],
               eligible =
                 !!packLabel &&
