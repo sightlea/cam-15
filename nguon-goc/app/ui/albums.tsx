@@ -12,6 +12,7 @@ import {
 } from "../../lib/nba-2026";
 import { Ball } from "./nba-poster";
 import { posterPlayers } from "./premier-poster";
+import { laligaPosterPlayers } from "./laliga-poster";
 import { serial } from "../../lib/pack";
 import { useState } from "react";
 import {
@@ -43,6 +44,11 @@ import {
   premierSnapshot,
   premierStats,
 } from "../../lib/epl-2026";
+import {
+  laligaSnapshot,
+  laligaSquads,
+  laligaStats,
+} from "../../lib/laliga-2026";
 import { baseDays, heroDays } from "../../lib/collection-rules";
 import {
   CardFace,
@@ -89,9 +95,11 @@ function Fan({ series }: { series: CollectionKey }) {
       ? nbaStars
       : series === "epl-2627"
         ? posterPlayers
-        : series === "epl-2324"
-          ? [eplCards[5], eplCards[6], eplCards[12]]
-          : [uclCards[0], uclCards[30], uclCards[3]];
+        : series === "laliga-2627"
+          ? laligaPosterPlayers
+          : series === "epl-2324"
+            ? [eplCards[5], eplCards[6], eplCards[12]]
+            : [uclCards[0], uclCards[30], uclCards[3]];
   return (
     <div className="season-fan" aria-hidden="true">
       {picks.map((c) => (
@@ -230,9 +238,11 @@ function Directory({ onlyClubs }: { onlyClubs: boolean }) {
                         ? "night-sky nba-book"
                         : book.id === "epl-2627"
                           ? "night-sky premier-sky"
-                          : book.id === "epl-2324"
-                            ? "league-violet"
-                            : "night-sky")
+                          : book.id === "laliga-2627"
+                            ? "night-sky laliga-sky"
+                            : book.id === "epl-2324"
+                              ? "league-violet"
+                              : "night-sky")
                     }
                   >
                     <div className="cover-copy">
@@ -351,7 +361,8 @@ function Shelf() {
   const total = have(deck);
   const nba = book?.id === nbaSeries || !!club?.id.startsWith("nba-");
   const inC1 = book?.short === "C1",
-    inPremier = book?.id === "epl-2627";
+    inPremier = book?.id === "epl-2627",
+    inLaLiga = book?.id === "laliga-2627";
   const clear = () => {
     setRegion("");
     setTeam("");
@@ -409,7 +420,7 @@ function Shelf() {
               ? club
                 ? " · " + club.story
                 : " · Bóng rổ"
-              : inPremier
+              : inPremier || inLaLiga
                 ? " · 15 thẻ Base mỗi CLB"
                 : inC1
                   ? " · 3 thẻ mỗi CLB"
@@ -469,6 +480,28 @@ function Shelf() {
             rel="noreferrer"
           >
             Thống kê FPL
+          </a>
+        </p>
+      )}
+      {inLaLiga && (
+        <p className="shelf-source">
+          <span>{laligaSnapshot}</span>{" "}
+          <a
+            className="textlink"
+            href={laligaSquads}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Danh sách La Liga
+          </a>
+          {" · "}
+          <a
+            className="textlink"
+            href={laligaStats}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Thống kê La Liga
           </a>
         </p>
       )}
