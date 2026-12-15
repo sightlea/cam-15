@@ -154,7 +154,9 @@ function LeafPage({
           <ClubBadge id={team.id} />
           <b>{b.league}</b>
           <span>✦ &nbsp; {b.season} &nbsp; ✦</span>
-          {b.id === "epl-2627" && <small>{team.name} · 15 thẻ Base</small>}
+          {(b.id === "epl-2627" || b.id === "laliga-2627") && (
+            <small>{team.name} · 15 thẻ Base</small>
+          )}
         </div>
       )}
       <footer>
