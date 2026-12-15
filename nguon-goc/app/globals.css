@@ -2669,3 +2669,31 @@ label {
     font-size: 2.15rem;
   }
 }
+/* Bìa album La Liga 2026/27 */
+.book-cover.laliga-sky {
+  background: radial-gradient(circle at 82% 22%, #ff4b4452, transparent 52%),
+    linear-gradient(135deg, #1b1026 0%, #3b132a 54%, #14192d 100%);
+}
+
+/* Mặt thẻ khiên La Liga 2026/27 (kế thừa bố cục premier-face) */
+.cardface.laliga-face {
+  background-image: url("/art/laliga-base.svg");
+}
+.cardface.laliga-face .premier-shirt,
+.cardface.laliga-face .premier-year {
+  color: #ffd59e;
+}
+
+/* Khung đại diện La Liga */
+.fan-portrait.laliga-gold {
+  --ring: linear-gradient(135deg, #ff4b44, #ffb84d 52%, #d92638);
+}
+.fan-portrait.laliga-gold .frame-jewel {
+  background: #ff4b44;
+  color: #fff;
+}
+
+/* Pack La Liga 2026/27 */
+.pack-entry.laliga-2627 {
+  border-color: #ff4b4445;
+}
