@@ -24,7 +24,9 @@ import {
   nbaIndex,
 } from "../../lib/nba-2026";
 import { PremierPoster } from "./premier-poster";
+import { LaLigaPoster } from "./laliga-poster";
 import { premierStats, premierSnapshot } from "../../lib/epl-2026";
+import { laligaSnapshot, laligaStats } from "../../lib/laliga-2026";
 import { uclDate, uclStatsSource, uclMatchday } from "../../lib/ucl-2026";
 import {
   cards,
@@ -183,6 +185,7 @@ export function CardDetail({ c, close }: { c: Card; close: () => void }) {
       (x) => x.id !== c.id && x.name === c.name && x.club === c.club,
     ),
     premier = c.collection === "epl-2627",
+    laliga = c.collection === "laliga-2627",
     photo = c.portrait ?? portraitSources[c.id.replace(/-heroes$/, "")],
     pinned = ctx.account?.pins.includes(c.id);
   return (
@@ -277,7 +280,9 @@ export function CardDetail({ c, close }: { c: Card; close: () => void }) {
           {c.stats && (
             <div className="stat-block">
               <small>
-                Vòng phân hạng · Lượt 1–{uclMatchday} · {uclDate}
+                {laliga
+                  ? "La Liga EA Sports · " + laligaSnapshot
+                  : "Vòng phân hạng · Lượt 1–" + uclMatchday + " · " + uclDate}
               </small>
               <dl className="card-stats">
                 {[
@@ -323,11 +328,13 @@ export function CardDetail({ c, close }: { c: Card; close: () => void }) {
                 ? "Hồ sơ NBA"
                 : premier
                   ? "Hồ sơ Premier League"
-                  : c.stats
-                    ? "Hồ sơ UEFA"
-                    : "Nguồn tư liệu"}
+                  : laliga
+                    ? "Hồ sơ La Liga"
+                    : c.stats
+                      ? "Hồ sơ UEFA"
+                      : "Nguồn tư liệu"}
             </a>
-            {c.stats && (
+            {c.stats && !laliga && (
               <a
                 className="textlink"
                 href={uclStatsSource}
@@ -335,6 +342,16 @@ export function CardDetail({ c, close }: { c: Card; close: () => void }) {
                 rel="noreferrer"
               >
                 Số liệu FotMob
+              </a>
+            )}
+            {laliga && (
+              <a
+                className="textlink"
+                href={laligaStats}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Thống kê La Liga
               </a>
             )}
             {premier && (
@@ -364,7 +381,9 @@ export function CardDetail({ c, close }: { c: Card; close: () => void }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                {premier || c.hoops ? "Ảnh cầu thủ" : "Ảnh tham chiếu"}
+                {premier || laliga || c.hoops
+                  ? "Ảnh cầu thủ"
+                  : "Ảnh tham chiếu"}
               </a>
             )}
           </div>
@@ -378,6 +397,8 @@ export function CardDetail({ c, close }: { c: Card; close: () => void }) {
               </>
             ) : premier ? (
               "Ảnh từ Premier League. Số liệu chốt sau vòng 14, kiến tạo tính theo FPL."
+            ) : laliga ? (
+              "Ảnh từ La Liga. Số liệu chốt sau vòng 16."
             ) : (
               <>Tranh minh họa AI dựa trên ảnh thật của {c.name}.</>
             )}
@@ -641,6 +662,7 @@ export function News() {
   return (
     <>
       <PageTitle kicker="Sự kiện" title="Mùa thẻ 2026/27" />
+      <LaLigaPoster />
       <RoomBanner />
       <NbaPoster />
       <div className="callout">
@@ -697,6 +719,12 @@ export function News() {
           {[
             [
               "Đang mở",
+              "La Liga 2026/27",
+              collections["laliga-2627"].cards.length +
+                " thẻ La Liga EA Sports và 20 CLB Tây Ban Nha.",
+            ],
+            [
+              "Đang mở",
               "NBA 2026/27",
               nbaCards.length + " thẻ bóng rổ, 30 đội và sân 5 người.",
             ],
@@ -708,7 +736,7 @@ export function News() {
             [
               "Kế tiếp",
               "Các giải bóng đá lớn",
-              "Bổ sung thẻ La Liga, Serie A, Bundesliga và Ligue 1.",
+              "Bổ sung thẻ Serie A, Bundesliga và Ligue 1.",
             ],
             [
               "Tiếp theo",
@@ -716,7 +744,7 @@ export function News() {
               "V.League, đội tuyển Việt Nam và các giải đội tuyển.",
             ],
           ].map(([k, n, s]) => (
-            <div key={k}>
+            <div key={n}>
               <span className="eyebrow">{k}</span>
               <h3>{n}</h3>
               <p>{s}</p>
