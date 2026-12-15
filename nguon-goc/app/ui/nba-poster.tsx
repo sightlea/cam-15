@@ -9,6 +9,7 @@ import {
 } from "../../lib/nba-2026";
 
 import { LinkTo, useCam } from "./context";
+import { LaLigaPoster } from "./laliga-poster";
 import { PremierPoster } from "./premier-poster";
 
 export function Ball({ size = 24 }: { size?: number }) {
@@ -30,6 +31,7 @@ export function Ball({ size = 24 }: { size?: number }) {
     </svg>
   );
 }
+
 export function NbaPoster({ compact = false }: { compact?: boolean }) {
   const ctx = useCam(),
     Title = compact ? "strong" : "h1";
@@ -101,26 +103,35 @@ export function NbaPoster({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
+
 export function SeasonBillboard() {
-  const [nba, setNba] = useState(true);
+  const [featured, setFeatured] = useState<"laliga" | "nba" | "epl">("laliga");
   return (
     <section aria-label="Mùa thẻ nổi bật" className="season-billboard">
-      {nba ? <NbaPoster /> : <PremierPoster />}
+      {featured === "laliga" ? (
+        <LaLigaPoster />
+      ) : featured === "nba" ? (
+        <NbaPoster />
+      ) : (
+        <PremierPoster />
+      )}
       <div className="season-switch" aria-label="Đổi poster mùa thẻ">
-        <button
-          className={nba ? "selected" : ""}
-          aria-pressed={nba}
-          onClick={() => setNba(true)}
-        >
-          NBA
-        </button>
-        <button
-          className={!nba ? "selected" : ""}
-          aria-pressed={!nba}
-          onClick={() => setNba(false)}
-        >
-          EPL
-        </button>
+        {(
+          [
+            ["laliga", "La Liga"],
+            ["nba", "NBA"],
+            ["epl", "EPL"],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            className={featured === key ? "selected" : ""}
+            aria-pressed={featured === key}
+            onClick={() => setFeatured(key)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
     </section>
   );
